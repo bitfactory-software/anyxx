@@ -15,7 +15,7 @@
             "libs": [
               {
                 "name": "anyxx",
-                "ver": "develop"
+                "ver": "081"
               },
               {
                 "name": "catch2",
