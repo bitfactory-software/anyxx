@@ -6,15 +6,16 @@ option(anyxx_BUILD_DOC                      "Build documentation" ON)
 # Set the project name and language
 project(
   anyxx
-  VERSION 0.4.1
-  DESCRIPTION ""
+  VERSION 0.8.2
+  DESCRIPTION "C++ external polymorphism"
   HOMEPAGE_URL "https://github.com/bitfactory-software/anyxx"
   LANGUAGES CXX C)
 
+file(GLOB_RECURSE anyxx_hpp_files "bit_factory/*.hpp")
 
 if (anyxx_INSTALL_ONLY)  
   add_subdirectory(bit_factory)
-  install(FILES bit_factory/anyxx.hpp DESTINATION include/bit_factory)
+  install(FILES ${anyxx_hpp_files} DESTINATION include/bit_factory)
   install(TARGETS anyxx EXPORT anyxx-config)
   install(EXPORT anyxx-config NAMESPACE bit_factory:: DESTINATION share/anyxx)  
   return()  
@@ -30,7 +31,7 @@ if (NOT DEFINED CMAKE_CXX_STANDARD)
 endif()
 
 # strongly encouraged to enable this globally to avoid conflicts between
-# -Wpedantic being enabled and -std=c++20 and -std=gnu++20 for example
+# -Wpedantic being enabled and -std=c++23 and -std=gnu++23 for example
 # when compiling with PCH enabled
 set(CMAKE_CXX_EXTENSIONS OFF)
 
