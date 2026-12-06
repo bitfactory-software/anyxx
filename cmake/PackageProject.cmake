@@ -8,6 +8,7 @@ function(anyxx_package_project)
   set(_oneValueArgs
       # default to the project_name:
       NAME
+      NAMESPACE
       COMPONENT
       # default to project version:
       VERSION
@@ -53,7 +54,9 @@ function(anyxx_package_project)
     set(_PackageProject_NAME ${PROJECT_NAME})
   endif()
   # ycm args
-  set(_PackageProject_NAMESPACE "${_PackageProject_NAME}::")
+  if("${_PackageProject_NAMESPACE}" STREQUAL "")
+    set(_PackageProject_NAMESPACE "${_PackageProject_NAME}::")
+  endif()
   set(_PackageProject_VARS_PREFIX ${_PackageProject_NAME})
   set(_PackageProject_EXPORT ${_PackageProject_NAME})
 

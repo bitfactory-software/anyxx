@@ -1,8 +1,5 @@
 cmake_minimum_required(VERSION 3.31)
 
-option(anyxx_INSTALL_ONLY					"Install only" OFF)
-option(anyxx_BUILD_DOC                      "Build documentation" ON)
-
 # Set the project name and language
 project(
   anyxx
@@ -11,15 +8,6 @@ project(
   HOMEPAGE_URL "https://github.com/bitfactory-software/anyxx"
   LANGUAGES CXX C)
 
-file(GLOB_RECURSE anyxx_hpp_files "bit_factory/*.hpp")
-
-if (anyxx_INSTALL_ONLY)  
-  add_subdirectory(bit_factory)
-  install(FILES ${anyxx_hpp_files} DESTINATION include/bit_factory)
-  install(TARGETS anyxx EXPORT anyxx-config)
-  install(EXPORT anyxx-config NAMESPACE bit_factory:: DESTINATION share/anyxx)  
-  return()  
-endif()
 
 # This template attempts to be "fetch_content"-able
 # so that it works well with tools like CPM or other
@@ -60,7 +48,7 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
 set(GIT_SHA
     "Unknown"
-    CACHE STRING "SHA this build was generated from")
+    CACHE STRING "SHA for this build was generated.")
 string(
   SUBSTRING "${GIT_SHA}"
             0
@@ -105,11 +93,14 @@ if(CMAKE_SKIP_INSTALL_RULES)
   return()
 endif()
 
+install(DIRECTORY bit_factory TYPE INCLUDE FILES_MATCHING PATTERN "*.hpp")
+
 include(cmake/PackageProject.cmake)
 
 # Add other targets that you want installed here, by default we just package the one executable
 # we know we want to ship
 anyxx_package_project(
+  NAMESPACE bit_factory::
   TARGETS
   anyxx
   anyxx_options

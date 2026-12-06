@@ -11,7 +11,7 @@ GENERATE_LATEX = NO
 
 WARN_IF_UNDOCUMENTED = NO
 OUTPUT_DIRECTORY = ./doxygen/
-INPUT = bit_factory/ docs/ ./files_for_doxygen/
+INPUT = bit_factory/ docs/
 RECURSIVE = YES
 EXAMPLE_PATH = examples/
 EXCLUDE = ./docs/doxygen-awesome/
