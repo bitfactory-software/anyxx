@@ -27,19 +27,15 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 include(cmake/PreventInSourceBuilds.cmake)
 include(ProjectOptions.cmake)
 
-message("CMAKE_CURRENT_BINARY_DIR:" ${CMAKE_CURRENT_BINARY_DIR})
-
-set(anyxx_is_top)
-if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
-  set(anyxx_is_top ON)
+if(PROJECT_IS_TOP_LEVEL)
+  include(CTest)
 endif()
-message("anyxx_is_top: " ${anyxx_is_top})
 
 anyxx_setup_options()
 
 anyxx_global_options()
 include(Dependencies.cmake)
-anyxx_setup_dependencies(anyxx_is_top)
+anyxx_setup_dependencies()
 
 anyxx_local_options()
 
@@ -67,13 +63,11 @@ add_library(anyxx::anyxx_warnings ALIAS anyxx_warnings)
 add_subdirectory(bit_factory)
 
 # Don't even look at tests if we're not top level
-if(NOT anyxx_is_top)
+if(NOT PROJECT_IS_TOP_LEVEL)
   return()
 endif()
 
 # Adding the tests:
-include(CTest)
-
 if(BUILD_TESTING)
   message("Building Tests. Be sure to check out test/constexpr_tests.cpp for constexpr testing")
   add_subdirectory(test)
@@ -118,12 +112,14 @@ set(CPACK_PACKAGE_FILE_NAME
 
 include(CPack)
 
-find_package( Doxygen )
-if(DOXYGEN_FOUND)
-  doxygen_add_docs( anyxx_doc 
-    ALL     
-    CONFIG_FILE "${PROJECT_SOURCE_DIR}/Doxyfile.in" 
-  )
-else()
-  message( "Doxygen need to be installed to generate the doxygen documentation" )
+if(BUILD_TESTING)
+  find_package( Doxygen )
+  if(DOXYGEN_FOUND)
+    doxygen_add_docs( anyxx_doc 
+      ALL     
+      CONFIG_FILE "${PROJECT_SOURCE_DIR}/Doxyfile.in" 
+      )
+  else()
+    message( "Doxygen need to be installed to generate the doxygen documentation" )
+  endif()
 endif()

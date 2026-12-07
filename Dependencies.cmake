@@ -1,5 +1,3 @@
-include(cmake/CPM.cmake)
-
 # Done as a function so that updates to variables like
 # CMAKE_CXX_FLAGS don't propagate out to other
 # targets
@@ -8,12 +6,19 @@ function(anyxx_setup_dependencies)
   # For each dependency, see if it's
   # already been provided to us by a parent project
 
-  if(NOT anyxx_is_top)
+  if(NOT PROJECT_IS_TOP_LEVEL)
     message("anyxx -> no dependecies required")
     return()
   endif()
 
-  message("cpm add packages...") 
+  if(NOT BUILD_TESTING)
+    message("anyxx -> BUILD_TESTING=OFF, skipping test dependencies")
+    return()
+  endif()
+
+  include(cmake/CPM.cmake)
+
+  message("cpm add packages...")
   set(CMAKE_FOLDER __3rdParty)
 
 #  if(NOT TARGET fmtlib::fmtlib)
