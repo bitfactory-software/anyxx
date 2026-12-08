@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.31)
 # Set the project name and language
 project(
   anyxx
-  VERSION 0.8.2
+  VERSION 0.8.4
   DESCRIPTION "C++ external polymorphism"
   HOMEPAGE_URL "https://github.com/bitfactory-software/anyxx"
   LANGUAGES CXX C)

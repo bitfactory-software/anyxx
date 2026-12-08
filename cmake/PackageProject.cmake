@@ -140,15 +140,11 @@ function(anyxx_package_project)
     PUBLIC_HEADER DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/${_PackageProject_NAME}" COMPONENT dev)
 
   # install the usage file
-  set(_targets_str "")
-  foreach(_target ${_PackageProject_TARGETS})
-    set(_targets_str "${_targets_str} ${_PackageProject_NAMESPACE}${_target}")
-  endforeach()
   set(USAGE_FILE_CONTENT
       "The package ${_PackageProject_NAME} provides CMake targets:
 
     find_package(${_PackageProject_NAME} CONFIG REQUIRED)
-    target_link_libraries(main PRIVATE ${_targets_str})
+    target_link_libraries(main PRIVATE bit_factory::anyxx)
   ")
   install(CODE "MESSAGE(STATUS \"${USAGE_FILE_CONTENT}\")")
   file(WRITE "${_PackageProject_EXPORT_DESTINATION}/usage" "${USAGE_FILE_CONTENT}")

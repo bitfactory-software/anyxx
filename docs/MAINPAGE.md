@@ -207,12 +207,12 @@ find_package(anyxx CONFIG REQUIRED)
 target_link_libraries(main PRIVATE bit_factory::anyxx)
 ```
 
-### Useage in CMakeLists.txt:
+### Usage in CMakeLists.txt:
 ```
 FetchContent_Declare(
     bit_factory::anyxx
     GIT_REPOSITORY https://github.com/bitfactory-software/anyxx
-    GIT_TAG 0.8.0
+    GIT_TAG 0.8.4
 )
 FetchContent_MakeAvailable(anyxx)
 ```
