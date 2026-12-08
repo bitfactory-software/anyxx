@@ -13,7 +13,7 @@ var searchData=
   ['clone_20the_20repo_3a_10',['Clone the repo:',['../index.html#autotoc_md3',1,'']]],
   ['clone_5ffrom_11',['clone_from',['../md_docs_2Proxy__overview.html#autotoc_md11',1,'']]],
   ['clone_5fto_12',['clone_to',['../group__casts.html#gacefe28c36317e7a3679867e57dc16c2e',1,'anyxx']]],
-  ['cmakelists_20txt_3a_13',['Useage in CMakeLists.txt:',['../index.html#autotoc_md2',1,'']]],
+  ['cmakelists_20txt_3a_13',['Usage in CMakeLists.txt:',['../index.html#autotoc_md2',1,'']]],
   ['compared_14',['Runtime Performance compared',['../index.html#autotoc_md4',1,'']]],
   ['configuration_20macro_15',['Any++ configuration macro',['../group__anyxx__config.html',1,'']]],
   ['const_20in_20any_16',['Handling &lt;span class=&quot;tt&quot;&gt;const&lt;/span&gt; in &lt;span class=&quot;tt&quot;&gt;Any++&lt;/span&gt;',['../md_docs_2Constness.html',1,'']]],

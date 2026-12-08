@@ -8,7 +8,7 @@ var searchData=
   ['trait_20jacket_5',['Trait jacket',['../md_docs_2terms__and__definitions.html#autotoc_md18',1,'']]],
   ['trait_5fas_3a_6',['trait_as:',['../talk_meeting_cpp26_sample_06_trait_as.html',1,'talk_meeting_cpp26']]],
   ['tree_7',['Vany Multi Dispatch: Fancy Expression Tree',['../talk_meeting_cpp26_sample_12_fancy_expression_tree.html',1,'talk_meeting_cpp26']]],
-  ['txt_3a_8',['Useage in CMakeLists.txt:',['../index.html#autotoc_md2',1,'']]],
+  ['txt_3a_8',['Usage in CMakeLists.txt:',['../index.html#autotoc_md2',1,'']]],
   ['type_20erased_20proxy_20s_9',['&lt;span class=&quot;tt&quot;&gt;Any++&lt;/span&gt; Type Erased &lt;span class=&quot;tt&quot;&gt;Proxy&lt;/span&gt;*s',['../md_docs_2Proxy__overview.html',1,'']]],
   ['typed_5fany_10',['&apos;any&apos; Versus &apos;typed_any&apos;',['../md_docs_2terms__and__definitions.html#autotoc_md26',1,'']]]
 ];

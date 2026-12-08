@@ -10,7 +10,7 @@ var searchData=
   ['ci_20matrix_7',['CI Matrix',['../index.html#autotoc_md5',1,'']]],
   ['clone_20the_20repo_3a_8',['Clone the repo:',['../index.html#autotoc_md3',1,'']]],
   ['clone_5ffrom_9',['clone_from',['../md_docs_2Proxy__overview.html#autotoc_md11',1,'']]],
-  ['cmakelists_20txt_3a_10',['Useage in CMakeLists.txt:',['../index.html#autotoc_md2',1,'']]],
+  ['cmakelists_20txt_3a_10',['Usage in CMakeLists.txt:',['../index.html#autotoc_md2',1,'']]],
   ['compared_11',['Runtime Performance compared',['../index.html#autotoc_md4',1,'']]],
   ['const_20in_20any_12',['Handling &lt;span class=&quot;tt&quot;&gt;const&lt;/span&gt; in &lt;span class=&quot;tt&quot;&gt;Any++&lt;/span&gt;',['../md_docs_2Constness.html',1,'']]],
   ['context_20of_20any_13',['Terms and Definitions in Context of &lt;span class=&quot;tt&quot;&gt;Any++&lt;/span&gt;',['../md_docs_2terms__and__definitions.html',1,'']]],
