@@ -1,3 +1,4 @@
+#define ANYXX_26
 #include <bit_factory/anyxx.hpp>
 #include <bit_factory/anyxx/ext/dispatch.hpp>
 #include <bit_factory/anyxx/ext/dispatch_table.hpp>
@@ -8,7 +9,7 @@
 #include <vector>
 
 namespace {
-
+// [slide]
 struct circle {
   [[nodiscard]] std::string name() const { return "circle"; }
 };
@@ -16,8 +17,11 @@ struct square {
   [[nodiscard]] std::string name() const { return "square"; }
 };
 
-TRAIT_EX(figure, anyxx::dynamic_copyable, (FN(std::string, name, (), const)), ,
-         , (HAS_OPEN_DISPATCH), ())
+template <typename Self>
+struct figure : anyxx::dynamic_copyable<Self> {
+  std::string name() const;
+  using dispatch_table [[= anyxx::v_table_data]] = anyxx::dispatch_table;
+};
 
 anyxx::dispatch<std::partial_ordering(anyxx::virtual_<anyxx::any<figure>>,
                                       anyxx::virtual_<anyxx::any<figure>>)>
@@ -61,4 +65,5 @@ TEST_CASE("Showcase3") {
   CHECK(ss.str() ==
         "circle == circle, circle < square, square > circle, square == square");
 }
+// [slide]
 };  // namespace

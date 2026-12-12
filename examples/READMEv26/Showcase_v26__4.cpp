@@ -1,3 +1,4 @@
+#define ANYXX_26
 #include <bit_factory/anyxx.hpp>
 #include <bit_factory/anyxx/ext/dispatch.hpp>
 #include <bit_factory/anyxx/ext/dispatch_table.hpp>
@@ -7,7 +8,7 @@
 #include <vector>
 
 namespace {
-
+// [slide]
 namespace ayx = anyxx;
 
 struct circle {
@@ -17,8 +18,11 @@ struct square {
   [[nodiscard]] std::string name() const { return "square"; }
 };
 
-TRAIT_EX(figure, anyxx::dynamic_copyable, (FN(std::string, name, (), const)), ,
-         , (HAS_OPEN_DISPATCH), ())
+template <typename Self>
+struct figure : anyxx::dynamic_copyable<Self> {
+    std::string name() const;
+    using dispatch_table [[= ayx::v_table_data]] = anyxx::dispatch_table;
+};
 using any_figure = anyxx::any<figure>;
 
 ayx::dispatch<std::string(ayx::virtual_<any_figure>)> latin, italian;
@@ -42,4 +46,5 @@ TEST_CASE("Showcase4") {
         "circle: latin = orbis, italian = cerchio; square: latin = quadratum, "
         "italian = quadrato");
 }
+// [slide]
 }  // namespace

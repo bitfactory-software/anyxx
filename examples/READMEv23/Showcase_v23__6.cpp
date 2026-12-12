@@ -3,6 +3,7 @@
 #include <string>
 
 namespace {
+// [slide]
 struct circle {
   [[nodiscard]] std::string draw() const { return "Hello"; }
 };
@@ -12,14 +13,18 @@ struct square {
 
 TRAIT(drawable, anyxx::dynamic_copyable, (FN(std::string, draw, (), const)))
 
-void draw(std::stringstream& os,
-          std::vector<anyxx::any<drawable>> const& drawables) {
+using known_shapes = std::variant<circle, square>;
+
+void draw(
+    std::stringstream& os,
+    std::vector<anyxx::trait_as<known_shapes, drawable>> const& drawables) {
   for (auto const& drawable : drawables) os << drawable.draw() << "\n";
 }
 
-TEST_CASE("Showcase1") {
+TEST_CASE("Showcase6") {
   std::stringstream ss;
   draw(ss, {circle{}, square{}});
   CHECK(ss.str() == "Hello\nWorld\n");
 }
+// [slide]
 }  // namespace

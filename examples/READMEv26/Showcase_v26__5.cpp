@@ -1,10 +1,11 @@
+#define ANYXX_26
 #include <bit_factory/anyxx.hpp>
 #include <bit_factory/anyxx/ext/factory.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <string>
 
 namespace {
-
+// [slide]
 namespace ayx = anyxx;
 
 struct circle {
@@ -16,12 +17,14 @@ struct square {
   double edge_length = 0.0;
 };
 
-TRAIT(figure, ayx::dynamic_copyable, 
-  (FN(double, area, (), const))
-)
-TRAIT(serializable, ayx::dynamic_copyable,
-  (FN(void, serialize, (std::ostream&), const))
-)
+template <typename Self>
+struct figure : ayx::dynamic_copyable<Self> {
+    double area() const;
+};
+template <typename Self>
+struct serializable : ayx::dynamic_copyable<Self> {
+    void serialize(std::ostream& os) const;
+};
 
 ayx::factory<ayx::any<serializable>, std::string, std::istream&> deserialize;
 
@@ -31,7 +34,8 @@ ayx::factory<ayx::any<serializable>, std::string, std::istream&> deserialize;
   return ayx::move_to<ayx::any<figure>>(deserialize(type, archive));
 }
 
-TRAIT_MAP(serializable, circle) {
+template<>
+struct serializable<circle> {
   static void serialize(circle const& self, std::ostream& os) {
     os << "circle " << self.radius << " ";
   };
@@ -44,7 +48,8 @@ auto __ = deserialize.register_("circle", [](std::istream& archive) -> circle {
 anyxx::castable_to<circle, figure> __;
 anyxx::castable_to<circle, serializable> __;
 
-TRAIT_MAP(serializable, square) {
+template<>
+struct serializable<square> {
   static void serialize(square const& self, std::ostream& os) {
     os << "square " << self.edge_length << " ";
   };
@@ -83,4 +88,5 @@ TEST_CASE("Showcase5") {
 
   CHECK(serialized.str() == archive.str());
 }
-};  // namespace showcase5
+// [slide]
+}  // namespace showcase5

@@ -1,8 +1,10 @@
+#define ANYXX_26
 #include <bit_factory/anyxx/ext/vany.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <string>
 
 namespace showcase7 {
+// [slide]
 using namespace anyxx;
 using namespace std::string_literals;
 
@@ -13,7 +15,10 @@ struct square {
   [[nodiscard]] std::string draw() const { return "World"; }
 };
 
-TRAIT(figure, dynamic_copyable, (FN(std::string, draw, (), const)))
+template <typename Self>
+struct figure : anyxx::dynamic_copyable<Self> {
+    std::string draw() const;
+};
 
 using known_and_unknown_shapes = vany<figure, circle, square>;
 static_assert(std::same_as<
@@ -24,8 +29,9 @@ void draw_vany(std::stringstream& os,
     for(auto const& f : figures) os << f.draw() << "\n";
 }
 
-TRAIT_MAP(figure, std::string) {
-  std::string draw(std::string const& s) { return s; };
+template <> 
+struct figure<std::string> {
+  static std::string draw(std::string const& s) { return s; };
 };
 
 TEST_CASE("Showcase7") {
@@ -33,4 +39,5 @@ TEST_CASE("Showcase7") {
   draw_vany(ss, {circle{}, square{}, any<figure>{"The big unknown..."s}});
   CHECK(ss.str() == "Hello\nWorld\nThe big unknown...\n");
 }
+// [slide]
 }  // namespace showcase7

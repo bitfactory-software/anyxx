@@ -1,21 +1,27 @@
+#define ANYXX_26
 #include <bit_factory/anyxx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <string>
 
 namespace {
-
+// [slide]
 struct circle {};
 struct square {
   [[nodiscard]] std::string edgy_salute() const { return "edgy World"; }
 };
 
-TRAIT(drawable, anyxx::dynamic_copyable, (FN(std::string, draw, (), const)))
+template <typename Self>
+struct drawable : anyxx::dynamic_copyable<Self> {
+    std::string draw() const;
+};
 
-TRAIT_MAP(drawable, circle ) {
+template <>
+struct drawable<circle> {
   static std::string draw(circle const&) { return "Silent greetings"; };
 };
 
-TRAIT_MAP(drawable, square) {
+template <>
+struct drawable<square> {
   static std::string draw(square const& self) { return self.edgy_salute(); };
 };
 
@@ -29,4 +35,5 @@ TEST_CASE("Showcase2") {
   draw(ss, {circle{}, square{}});
   CHECK(ss.str() == "Silent greetings\nedgy World\n");
 }
+// [slide]
 };  // namespace showcase2
