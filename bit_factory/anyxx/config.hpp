@@ -36,15 +36,17 @@
 #endif
 
 #if defined(__clang__)
-#pragma GCC diagnostic ignored "-Wcast-function-type-mismatch"
-#pragma GCC diagnostic ignored "-Wmicrosoft-template-shadow"
-#pragma GCC diagnostic ignored "-Wunused-local-typedef"
-#pragma GCC diagnostic ignored "-Wextra-semi"
-#pragma GCC diagnostic ignored "-Wshadow"
+#pragma clang diagnostic ignored "-Wcast-function-type-mismatch"
+#pragma clang diagnostic ignored "-Wmicrosoft-template-shadow"
+#pragma clang diagnostic ignored "-Wunused-local-typedef"
+#pragma clang diagnostic ignored "-Wextra-semi"
+#pragma clang diagnostic ignored "-Wshadow"
 #if not defined(_MSC_VER) 
-#pragma GCC diagnostic ignored "-Wcounter-extension"
+#  if __has_warning("-Wcounter-extension")
+#    pragma clang diagnostic ignored "-Wcounter-extension"
+#  endif
 #else
-#pragma clang diagnostic ignored "-Wc2y-extensions"
+#  pragma clang diagnostic ignored "-Wc2y-extensions"
 #endif
 #endif
 #if defined(__GNUC__) and !defined(__clang__)
