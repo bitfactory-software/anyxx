@@ -7,6 +7,7 @@ on:
       - doxygen
       - master
       - develop
+  workflow_dispatch: 
 
 jobs:
   deploy:
@@ -14,9 +15,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: DenverCoder1/doxygen-github-pages-action@v2.0.0
+      - uses: andreaspfaffenbichler/doxygen-github-pages-action@v2.0.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           config_file: Doxyfile.in
           folder: doxygen/html
-          doxygen_version: 1.16.1
+          doxygen_version: 1.19.0

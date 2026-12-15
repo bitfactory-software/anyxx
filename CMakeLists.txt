@@ -1,24 +1,13 @@
 cmake_minimum_required(VERSION 3.31)
 
-option(anyxx_INSTALL_ONLY					"Install only" OFF)
-option(anyxx_BUILD_DOC                      "Build documentation" ON)
-
 # Set the project name and language
 project(
   anyxx
-  VERSION 0.4.1
-  DESCRIPTION ""
+  VERSION 0.8.4
+  DESCRIPTION "C++ external polymorphism"
   HOMEPAGE_URL "https://github.com/bitfactory-software/anyxx"
   LANGUAGES CXX C)
 
-
-if (anyxx_INSTALL_ONLY)  
-  add_subdirectory(bit_factory)
-  install(FILES bit_factory/anyxx.hpp DESTINATION include/bit_factory)
-  install(TARGETS anyxx EXPORT anyxx-config)
-  install(EXPORT anyxx-config NAMESPACE bit_factory:: DESTINATION share/anyxx)  
-  return()  
-endif()
 
 # This template attempts to be "fetch_content"-able
 # so that it works well with tools like CPM or other
@@ -30,7 +19,7 @@ if (NOT DEFINED CMAKE_CXX_STANDARD)
 endif()
 
 # strongly encouraged to enable this globally to avoid conflicts between
-# -Wpedantic being enabled and -std=c++20 and -std=gnu++20 for example
+# -Wpedantic being enabled and -std=c++23 and -std=gnu++23 for example
 # when compiling with PCH enabled
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -38,19 +27,15 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 include(cmake/PreventInSourceBuilds.cmake)
 include(ProjectOptions.cmake)
 
-message("CMAKE_CURRENT_BINARY_DIR:" ${CMAKE_CURRENT_BINARY_DIR})
-
-set(anyxx_is_top)
-if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
-  set(anyxx_is_top ON)
+if(PROJECT_IS_TOP_LEVEL)
+  include(CTest)
 endif()
-message("anyxx_is_top: " ${anyxx_is_top})
 
 anyxx_setup_options()
 
 anyxx_global_options()
 include(Dependencies.cmake)
-anyxx_setup_dependencies(anyxx_is_top)
+anyxx_setup_dependencies()
 
 anyxx_local_options()
 
@@ -59,7 +44,7 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
 set(GIT_SHA
     "Unknown"
-    CACHE STRING "SHA this build was generated from")
+    CACHE STRING "SHA for this build was generated.")
 string(
   SUBSTRING "${GIT_SHA}"
             0
@@ -78,13 +63,11 @@ add_library(anyxx::anyxx_warnings ALIAS anyxx_warnings)
 add_subdirectory(bit_factory)
 
 # Don't even look at tests if we're not top level
-if(NOT anyxx_is_top)
+if(NOT PROJECT_IS_TOP_LEVEL)
   return()
 endif()
 
 # Adding the tests:
-include(CTest)
-
 if(BUILD_TESTING)
   message("Building Tests. Be sure to check out test/constexpr_tests.cpp for constexpr testing")
   add_subdirectory(test)
@@ -104,11 +87,14 @@ if(CMAKE_SKIP_INSTALL_RULES)
   return()
 endif()
 
+install(DIRECTORY bit_factory TYPE INCLUDE FILES_MATCHING PATTERN "*.hpp")
+
 include(cmake/PackageProject.cmake)
 
 # Add other targets that you want installed here, by default we just package the one executable
 # we know we want to ship
 anyxx_package_project(
+  NAMESPACE bit_factory::
   TARGETS
   anyxx
   anyxx_options
@@ -126,25 +112,14 @@ set(CPACK_PACKAGE_FILE_NAME
 
 include(CPack)
 
-find_package( Doxygen )
-if(DOXYGEN_FOUND)
-  # Because Doxygen can not process symlinked files well, we copy the README.cpp to a separate folder and rename it to README.md
-  add_custom_command(OUTPUT "${PROJECT_SOURCE_DIR}/files_for_doxygen/README.md" 
-    COMMAND ${CMAKE_COMMAND} -E copy
-      "${PROJECT_SOURCE_DIR}/examples/inline_mode/README.cpp"
-      "${PROJECT_SOURCE_DIR}/files_for_doxygen/README.md"
-    DEPENDS "${PROJECT_SOURCE_DIR}/examples/inline_mode/README.cpp"
-    COMMENT "Copying './examples/inline_mode/README.cpp' library to 'files_for_doxygen/README.md'"
-  )
-  add_custom_target(copy_readme_cpp 
-    ALL
-    DEPENDS "${PROJECT_SOURCE_DIR}/files_for_doxygen/README.md"
-   )
-  doxygen_add_docs( anyxx_doc 
-    ALL     
-    CONFIG_FILE "${PROJECT_SOURCE_DIR}/Doxyfile.in" 
-  )
-  add_dependencies(anyxx_doc copy_readme_cpp)
-else()
-  message( "Doxygen need to be installed to generate the doxygen documentation" )
+if(BUILD_TESTING)
+  find_package( Doxygen )
+  if(DOXYGEN_FOUND)
+    doxygen_add_docs( anyxx_doc 
+      ALL     
+      CONFIG_FILE "${PROJECT_SOURCE_DIR}/Doxyfile.in" 
+      )
+  else()
+    message( "Doxygen need to be installed to generate the doxygen documentation" )
+  endif()
 endif()

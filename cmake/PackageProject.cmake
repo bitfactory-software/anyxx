@@ -8,6 +8,7 @@ function(anyxx_package_project)
   set(_oneValueArgs
       # default to the project_name:
       NAME
+      NAMESPACE
       COMPONENT
       # default to project version:
       VERSION
@@ -53,7 +54,9 @@ function(anyxx_package_project)
     set(_PackageProject_NAME ${PROJECT_NAME})
   endif()
   # ycm args
-  set(_PackageProject_NAMESPACE "${_PackageProject_NAME}::")
+  if("${_PackageProject_NAMESPACE}" STREQUAL "")
+    set(_PackageProject_NAMESPACE "${_PackageProject_NAME}::")
+  endif()
   set(_PackageProject_VARS_PREFIX ${_PackageProject_NAME})
   set(_PackageProject_EXPORT ${_PackageProject_NAME})
 
@@ -137,15 +140,11 @@ function(anyxx_package_project)
     PUBLIC_HEADER DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/${_PackageProject_NAME}" COMPONENT dev)
 
   # install the usage file
-  set(_targets_str "")
-  foreach(_target ${_PackageProject_TARGETS})
-    set(_targets_str "${_targets_str} ${_PackageProject_NAMESPACE}${_target}")
-  endforeach()
   set(USAGE_FILE_CONTENT
       "The package ${_PackageProject_NAME} provides CMake targets:
 
     find_package(${_PackageProject_NAME} CONFIG REQUIRED)
-    target_link_libraries(main PRIVATE ${_targets_str})
+    target_link_libraries(main PRIVATE bit_factory::anyxx)
   ")
   install(CODE "MESSAGE(STATUS \"${USAGE_FILE_CONTENT}\")")
   file(WRITE "${_PackageProject_EXPORT_DESTINATION}/usage" "${USAGE_FILE_CONTENT}")
@@ -154,33 +153,64 @@ function(anyxx_package_project)
 
   unset(_PackageProject_TARGETS)
 
-  # download ForwardArguments
-  FetchContent_Populate (
-    _fargs
-    URL https://github.com/polysquare/cmake-forward-arguments/archive/8c50d1f956172edb34e95efa52a2d5cb1f686ed2.zip)
+  include(CMakePackageConfigHelpers)
 
-  FetchContent_GetProperties(_fargs)
+  set(_PackageProject_TARGETS_FILE "${_PackageProject_NAME}Targets.cmake")
+  install(
+    EXPORT ${_PackageProject_EXPORT}
+    FILE ${_PackageProject_TARGETS_FILE}
+    NAMESPACE ${_PackageProject_NAMESPACE}
+    DESTINATION "${_PackageProject_CONFIG_INSTALL_DESTINATION}")
 
-  include("${_fargs_SOURCE_DIR}/ForwardArguments.cmake")
+  set(_dependency_find_commands "")
+  foreach(DEP ${_PackageProject_PUBLIC_DEPENDENCIES})
+    string(APPEND _dependency_find_commands "find_dependency(${DEP})\n")
+  endforeach()
 
-  # prepare the forward arguments for ycm
-  set(_FARGS_LIST)
-  cmake_forward_arguments(
-    _PackageProject
-    _FARGS_LIST
-    OPTION_ARGS
-    "${_options};"
-    SINGLEVAR_ARGS
-    "${_oneValueArgs};EXPORT_DESTINATION;INSTALL_DESTINATION;NAMESPACE;VARS_PREFIX;EXPORT"
-    MULTIVAR_ARGS
-    "${_multiValueArgs};DEPENDENCIES;PRIVATE_DEPENDENCIES")
+  if(NOT BUILD_SHARED_LIBS)
+    foreach(DEP ${_PackageProject_PRIVATE_DEPENDENCIES})
+      string(APPEND _dependency_find_commands "find_dependency(${DEP})\n")
+    endforeach()
+  endif()
 
-  # download ycm
-  FetchContent_Populate(_ycm URL https://github.com/robotology/ycm/archive/refs/tags/v0.18.4.zip)
-  FetchContent_GetProperties(_ycm)
-  include("${_ycm_SOURCE_DIR}/modules/InstallBasicPackageFiles.cmake")
+  set(_package_config_in "${CMAKE_CURRENT_BINARY_DIR}/${_PackageProject_NAME}Config.cmake.in")
+  set(_package_config_out "${_PackageProject_EXPORT_DESTINATION}/${_PackageProject_NAME}Config.cmake")
+  set(_package_version_out "${_PackageProject_EXPORT_DESTINATION}/${_PackageProject_NAME}ConfigVersion.cmake")
 
-  install_basic_package_files(${_PackageProject_NAME} "${_FARGS_LIST}")
+  file(WRITE "${_package_config_in}" [=[
+@PACKAGE_INIT@
 
-  include("${_ycm_SOURCE_DIR}/modules/AddUninstallTarget.cmake")
+include(CMakeFindDependencyMacro)
+@_ANYXX_PACKAGE_DEPENDENCY_FIND_COMMANDS@
+include("${CMAKE_CURRENT_LIST_DIR}/@_ANYXX_PACKAGE_TARGETS_FILE@")
+]=])
+
+  set(_ANYXX_PACKAGE_DEPENDENCY_FIND_COMMANDS "${_dependency_find_commands}")
+  set(_ANYXX_PACKAGE_TARGETS_FILE "${_PackageProject_TARGETS_FILE}")
+
+  configure_package_config_file(
+    "${_package_config_in}"
+    "${_package_config_out}"
+    INSTALL_DESTINATION "${_PackageProject_CONFIG_INSTALL_DESTINATION}"
+    NO_SET_AND_CHECK_MACRO
+    NO_CHECK_REQUIRED_COMPONENTS_MACRO)
+
+  if(_PackageProject_ARCH_INDEPENDENT)
+    write_basic_package_version_file(
+      "${_package_version_out}"
+      VERSION "${_PackageProject_VERSION}"
+      COMPATIBILITY ${_PackageProject_COMPATIBILITY}
+      ARCH_INDEPENDENT)
+  else()
+    write_basic_package_version_file(
+      "${_package_version_out}"
+      VERSION "${_PackageProject_VERSION}"
+      COMPATIBILITY ${_PackageProject_COMPATIBILITY})
+  endif()
+
+  install(
+    FILES
+      "${_package_config_out}"
+      "${_package_version_out}"
+    DESTINATION "${_PackageProject_CONFIG_INSTALL_DESTINATION}")
 endfunction()

@@ -7,23 +7,22 @@
 #include <string>
 #include <vector>
 
-using namespace anyxx;
 
 namespace {
+// [slide]
+using namespace anyxx;
 
 struct data {};
 
 template <typename Self>
 struct greeting : dynamic_castable<Self> {
   std::string greet() const;
-};  
+};
 
 template <>
 struct greeting<data> {
   static std::string greet(const data&) { return "Hello"; };
 };
-
-}  // namespace
 
 TEST_CASE("talk_23_7_downcast") {
   auto d = data{};
@@ -32,6 +31,8 @@ TEST_CASE("talk_23_7_downcast") {
   if (auto g = downcast_to<any<greeting>>(a)) {
     CHECK(g->greet() == "Hello");
   } else {
-    CHECK(!"downcast failed");
+    FAIL("downcast failed");
   }
 }
+// [slide]
+}  // namespace

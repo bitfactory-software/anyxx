@@ -3,7 +3,7 @@ FILE_PATTERNS = *.hpp *.md
 EXTRACT_ALL = NO
 HIDE_UNDOC_RELATIONS = YES
 HIDE_UNDOC_CLASSES = YES
-USE_MDFILE_AS_MAINPAGE = ./files_for_doxygen/README.md
+USE_MDFILE_AS_MAINPAGE = ./docs/MAINPAGE.md
 PROJECT_NAME = "Any++"
 
 GENERATE_HTML = YES
@@ -11,6 +11,20 @@ GENERATE_LATEX = NO
 
 WARN_IF_UNDOCUMENTED = NO
 OUTPUT_DIRECTORY = ./doxygen/
-INPUT = bit_factory/ docs/ ./files_for_doxygen/
-EXAMPLE_PATH = examples/inline_mode/
+INPUT = bit_factory/ docs/
+RECURSIVE = YES
+EXAMPLE_PATH = examples/
+EXCLUDE = ./docs/doxygen-awesome/
+	
+HTML_EXTRA_STYLESHEET  = ./docs/doxygen-awesome/doxygen-awesome.css ./docs/custom.css
+HTML_EXTRA_FILES       = ./docs/doxygen-awesome/doxygen-awesome-tabs.js
+HTML_HEADER            = ./docs/header.html
+HTML_COLORSTYLE        = LIGHT
+GENERATE_TREEVIEW      = YES
+DISABLE_INDEX          = NO
+FULL_SIDEBAR           = NO
 
+ALIASES += "tabs=\htmlonly<div class=\"tabbed\"><ul>\endhtmlonly"
+ALIASES += "tab{1}=\htmlonly<li><b class=\"tab-title\">\1</b>\endhtmlonly"
+ALIASES += "endtab=\htmlonly</li>\endhtmlonly"
+ALIASES += "endtabs=\htmlonly</ul></div>\endhtmlonly"
