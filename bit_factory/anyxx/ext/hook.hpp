@@ -1,10 +1,10 @@
 #pragma once
 
+#include <algorithm>
 #include <bit_factory/anyxx/errors/error.hpp>
+#include <cassert>
 #include <functional>
 #include <vector>
-#include <algorithm>
-#include <cassert>
 
 namespace anyxx {
 
@@ -62,6 +62,8 @@ class hook<R(Args...)> {
 
   using callee = std::function<R(super const&, Args...)>;
 
+  explicit operator bool() const { return !empty(); }
+  bool empty() const { return callees_.empty(); }
   R operator()(Args&&... args) const {
     assert(!callees_.empty());
     return callees_.back().second(super{((int)callees_.size()) - 2, *this},
