@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['2026_3a_20static_20and_20dynamic_20polymorphism_20in_20c_2023_20and_20beyond_0',['Talk at Meeting C++ 2026: Static and Dynamic Polymorphism in C++23 and beyond',['../talk_meeting_cpp26.html',1,'']]],
-  ['23_20and_20beyond_1',['Talk at Meeting C++ 2026: Static and Dynamic Polymorphism in C++23 and beyond',['../talk_meeting_cpp26.html',1,'']]],
-  ['26_2',['External Polymorphism in C++26',['../md_docs_2scetch_01c_09_0926_01reflection.html',1,'']]]
+  ['1_3a_20trait_20map_0',['Showcase 1: Trait Map',['../index.html#autotoc_md1',1,'']]]
 ];

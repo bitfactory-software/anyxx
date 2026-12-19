@@ -1,14 +1,10 @@
 var searchData=
 [
-  ['map_0',['Model map',['../md_docs_2terms__and__definitions.html#autotoc_md20',1,'']]],
-  ['matrix_1',['CI Matrix',['../index.html#autotoc_md5',1,'']]],
-  ['matrix_2',['open dispatch, dispatch_table, dispatch_table instance, multi dispatch matrix',['../md_docs_2terms__and__definitions.html#autotoc_md24',1,'']]],
-  ['meeting_20c_202026_3a_20static_20and_20dynamic_20polymorphism_20in_20c_2023_20and_20beyond_3',['Talk at Meeting C++ 2026: Static and Dynamic Polymorphism in C++23 and beyond',['../talk_meeting_cpp26.html',1,'']]],
-  ['members_4',['Extension Members',['../md_docs_2terms__and__definitions.html#autotoc_md31',1,'']]],
-  ['model_5',['Model',['../md_docs_2terms__and__definitions.html#autotoc_md19',1,'']]],
-  ['model_20map_6',['Model map',['../md_docs_2terms__and__definitions.html#autotoc_md20',1,'']]],
-  ['move_5fto_7',['move_to',['../md_docs_2Proxy__overview.html#autotoc_md10',1,'']]],
-  ['multi_20dispatch_20for_20spaceship_20operator_8',['Open Multi Dispatch for Spaceship Operator',['../talk_meeting_cpp26_sample_10_spaceship.html',1,'talk_meeting_cpp26']]],
-  ['multi_20dispatch_20matrix_9',['open dispatch, dispatch_table, dispatch_table instance, multi dispatch matrix',['../md_docs_2terms__and__definitions.html#autotoc_md24',1,'']]],
-  ['multi_20dispatch_3a_20fancy_20expression_20tree_10',['Vany Multi Dispatch: Fancy Expression Tree',['../talk_meeting_cpp26_sample_12_fancy_expression_tree.html',1,'talk_meeting_cpp26']]]
+  ['erased_20binary_20operator_0',['Showcase 3: Type Erased Binary Operator',['../index.html#autotoc_md3',1,'']]],
+  ['erased_20proxy_20s_1',['&lt;span class=&quot;tt&quot;&gt;Any++&lt;/span&gt; Type Erased &lt;span class=&quot;tt&quot;&gt;Proxy&lt;/span&gt;*s',['../md_docs_2Proxy__overview.html',1,'']]],
+  ['examples_2',['Examples',['../talk_meeting_cpp26.html#autotoc_md22',1,'']]],
+  ['expression_20tree_3',['Vany Multi Dispatch: Fancy Expression Tree',['../talk_meeting_cpp26_sample_12_fancy_expression_tree.html',1,'talk_meeting_cpp26']]],
+  ['extension_20members_4',['Extension Members',['../md_docs_2terms__and__definitions.html#autotoc_md38',1,'']]],
+  ['external_20polymorphism_5',['Introduction to Internal and External Polymorphism',['../talk_meeting_cpp26_sample_01_.html',1,'talk_meeting_cpp26']]],
+  ['external_20polymorphism_20in_20c_2026_6',['External Polymorphism in C++26',['../md_docs_2scetch_01c_09_0926_01reflection.html',1,'']]]
 ];
