@@ -5,7 +5,7 @@
 namespace anyxx {
 
 /// \brief Register a model class for a specific any_ interface. Must
-/// be in global namespace.
+/// be in anyxx namespace.
 /// \tparam T The model class with fully qualified name
 /// \tparam Trait type template.
 /// \tparam Args... Optional template parameters for the Trait.

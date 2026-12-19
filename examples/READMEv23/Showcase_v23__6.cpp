@@ -11,7 +11,8 @@ struct square {
   [[nodiscard]] std::string draw() const { return "World"; }
 };
 
-TRAIT(drawable, anyxx::dynamic_copyable, (FN(std::string, draw, (), const)))
+TRAIT(drawable, anyxx::dynamic_copyable, 
+  (FN(std::string, draw, (), const)))
 
 using known_shapes = std::variant<circle, square>;
 

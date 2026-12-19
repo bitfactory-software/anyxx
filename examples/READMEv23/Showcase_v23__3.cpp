@@ -16,8 +16,9 @@ struct square {
   [[nodiscard]] std::string name() const { return "square"; }
 };
 
-TRAIT_EX(figure, anyxx::dynamic_copyable, (FN(std::string, name, (), const)), ,
-         , (HAS_OPEN_DISPATCH), ())
+TRAIT_EX(figure, anyxx::dynamic_copyable, 
+  (FN(std::string, name, (), const)), , , 
+  (HAS_OPEN_DISPATCH), ())
 
 anyxx::dispatch<std::partial_ordering(anyxx::virtual_<anyxx::any<figure>>,
                                       anyxx::virtual_<anyxx::any<figure>>)>

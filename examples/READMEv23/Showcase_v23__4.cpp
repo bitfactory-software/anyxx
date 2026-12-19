@@ -17,8 +17,9 @@ struct square {
   [[nodiscard]] std::string name() const { return "square"; }
 };
 
-TRAIT_EX(figure, anyxx::dynamic_copyable, (FN(std::string, name, (), const)), ,
-         , (HAS_OPEN_DISPATCH), ())
+TRAIT_EX(figure, anyxx::dynamic_copyable, 
+  (FN(std::string, name, (), const)), , , 
+  (HAS_OPEN_DISPATCH), ())
 using any_figure = anyxx::any<figure>;
 
 ayx::dispatch<std::string(ayx::virtual_<any_figure>)> latin, italian;

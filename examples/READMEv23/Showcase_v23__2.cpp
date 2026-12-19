@@ -9,7 +9,8 @@ struct square {
   [[nodiscard]] std::string edgy_salute() const { return "edgy World"; }
 };
 
-TRAIT(drawable, anyxx::dynamic_copyable, (FN(std::string, draw, (), const)))
+TRAIT(drawable, anyxx::dynamic_copyable, 
+  (FN(std::string, draw, (), const)))
 
 TRAIT_MAP(drawable, circle ) {
   static std::string draw(circle const&) { return "Silent greetings"; };

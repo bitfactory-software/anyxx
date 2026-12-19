@@ -54,7 +54,7 @@ The combination of static and dynamic dispatch enables
 
 @tabs
 
-@tab{Basic}
+### Showcase 1: Trait Map
 @tabs
 @tab{C++23}
   \snippet{talk_23__godbolt} Showcase_v23__1.cpp slide
@@ -71,9 +71,7 @@ specifying the required interface (`draw() const -> std::string`).
 The draw function takes a vector of type-erased any objects that conform to the `drawable` trait.
 It shows how to create and use a heterogeneous collection of unrelated objects (`circle` and `square`).
 
-@endtab
-
-@tab{Trait Map}
+### Showcase 2: Trait Map
 @tabs
 @tab{C++23}
   \snippet{talk_23__godbolt} Showcase_v23__2.cpp slide
@@ -84,9 +82,8 @@ It shows how to create and use a heterogeneous collection of unrelated objects (
 
 Showcase 2 demonstrates, how to use the `Any++` "model map" feature 
 to provide custom behavior for unrelated types using traits.
-@endtab
 
-@tab{Type Erased Binary Operator}
+### Showcase 3: Type Erased Binary Operator
 @tabs
 @tab{C++23}
   \snippet{talk_23__godbolt} Showcase_v23__3.cpp slide
@@ -106,9 +103,8 @@ Showcase 3 demonstrates how to use the Any++ library to implement open multi-dis
 To do this with as little ceremony as possible, ``anyxx.hpp`` provides a ``__`` macro that simulates the[C++26 placeholder with no name](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/p2169r4.pdf).
 That trick initializes a static variable with automatic name at each usage site with a dummy value, returned by ``declare`` only for this purpose.
 - The `compare_each` function iterates over all pairs of figures, compares them using the type-erased operator, and outputs the results.
-@endtab
 
-@tab{No Visitor!}
+### Showcase 4: No Visitor!
 @tabs
 @tab{C++23}
   \snippet{talk_23__godbolt} Showcase_v23__4.cpp slide
@@ -124,9 +120,8 @@ Showcase 4 demonstrates how to use `Any++` to implement open dispatch in the sty
 - The dispatchers are populated with type-specific translations for `circle` and `square`.
 - The `translate` function iterates over a collection of type-erased figures, using the dispatchers to output the name and its translation in both Latin and Italian.
 This is the so-called "Open Visitor Pattern" implemented via open dispatch O(1) runtime complexity **without boilerplate**.
-@endtab
 
-@tab{Crosscast + Factory}
+### Showcase 5: Crosscast + Factory
 @tabs
 @tab{C++23}
   \snippet{talk_23__godbolt} Showcase_v23__5.cpp slide
@@ -142,9 +137,8 @@ Showcase 5 demonstrates how to use `Any++` to combine cross-casting and factory 
 - Model maps provide custom serialization logic for each type.
 - The `deserialize_any_figure` function reads a type name from the stream, uses the factory to construct the correct type, and cross-casts it to a figure.
 - The test case deserializes a sequence of shapes from a stream, computes their areas, serializes them back, and checks that the serialization matches the original input.
-@endtab
 
-@tab{std::variant}
+### Showcase 6: std::variant
 @tabs
 @tab{C++23}
   \snippet{talk_23__godbolt} Showcase_v23__6.cpp slide
@@ -161,10 +155,9 @@ Showcase 6 demonstrates how to use `Any++` with `std::variant` to enable type-er
 - The Catch2 test verifies that drawing a `circle` and a `square` produces the expected output.
 This example shows how `Any++` can be combined with `std::variant` to provide type-erased, trait-based polymorphism for a known set of types, allowing heterogeneous collections and uniform interface access without inheritance or virtual functions.
 Because the set of types is fixed, this approach can offer better performance than fully dynamic type erasure while still providing flexibility and extensibility through traits.
-@endtab
 
 
-@tab{vany}
+### Showcase 7: vany
 @tabs
 @tab{C++23}
   \snippet{talk_23__godbolt} Showcase_v23__7.cpp slide
@@ -188,9 +181,7 @@ while still supporting open-ended extension with type-erased objects. This is us
 to handle a fixed set of types efficiently, but also allow for runtime extension or plugin types, all through a uniform trait-based interface.
 
 "vany" is a modern, safer, and extensible ~~variant~~ version of OLEVariant and QVariant.
-@endtab
 
-@endtabs
 
 More Examples ☞ \ref talk_meeting_cpp26
 

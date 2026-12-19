@@ -247,7 +247,7 @@ inline constexpr auto release_v_table(any_<Proxy, Trait, Args...>& any_) { retur
 
 /// \def ANY26_REGISTER_MODEL
 /// \brief Register a model class for a specific trait. Must
-/// be in global namespace.
+/// be in anyxx namespace.
 /// \param class_ The model class with fully qualified name. Must be
 /// parenthesized
 /// \param trait_ Name of the trait.

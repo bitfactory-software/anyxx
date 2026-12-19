@@ -14,7 +14,8 @@ struct square {
   [[nodiscard]] std::string draw() const { return "World"; }
 };
 
-TRAIT(figure, dynamic_copyable, (FN(std::string, draw, (), const)))
+TRAIT(figure, dynamic_copyable, 
+  (FN(std::string, draw, (), const)))
 
 using known_and_unknown_shapes = vany<figure, circle, square>;
 static_assert(std::same_as<

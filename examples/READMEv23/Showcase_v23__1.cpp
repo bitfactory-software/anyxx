@@ -11,7 +11,8 @@ struct square {
   [[nodiscard]] std::string draw() const { return "World"; }
 };
 
-TRAIT(drawable, anyxx::dynamic_copyable, (FN(std::string, draw, (), const)))
+TRAIT(drawable, anyxx::dynamic_copyable, 
+  (FN(std::string, draw, (), const)))
 
 void draw(std::stringstream& os,
           std::vector<anyxx::any<drawable>> const& drawables) {
