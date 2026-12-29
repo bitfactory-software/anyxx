@@ -48,6 +48,16 @@ TEST_CASE("talk_26_5_any_view") {
     } else {
       CHECK(++it == v.end());
     }
+    CHECK(!v.empty());
+    CHECK(v.front() == 1);
+    CHECK((v | std::views::take(1)).front() == 1);
+    if(i == 2) {
+        CHECK(std::ranges::fold_right(v | std::views::take(1), 0, std::plus{}) ==
+            1);
+    } else {
+        CHECK(std::ranges::fold_right(v | std::views::drop(1), 0, std::plus{}) ==
+            14);
+    }
   }
 }
 
