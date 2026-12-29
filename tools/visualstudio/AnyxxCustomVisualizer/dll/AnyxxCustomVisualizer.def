@@ -1,0 +1,5 @@
+LIBRARY "AnyxxCustomVisualizer.DLL"
+
+EXPORTS
+	DllCanUnloadNow PRIVATE
+	DllGetClassObject PRIVATE

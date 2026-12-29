@@ -15,6 +15,7 @@
 #include <bit_factory/anyxx/any_get_meta_data.hpp>
 #include <bit_factory/anyxx/any_type_of.hpp>
 #include <bit_factory/anyxx/borrow_as.hpp>
+#include <bit_factory/anyxx/any_debug_view.hpp>
 #include <bit_factory/anyxx/clone_to.hpp>
 #include <bit_factory/anyxx/compute_val_proxy_size.hpp>
 #include <bit_factory/anyxx/config.hpp>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="B58B77AB-C7F0-4A50-A65E-5E50D4A8A0CA" Version="1.6" Language="en-US" Publisher="Bit Factory Software GmbH" />
+    <DisplayName>Anyxx Custom Visualizer (C++)</DisplayName>
+    <Description xml:space="preserve">Custom debugger visualizer for anyxx::any_ and anyxx::any</Description>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0, 20.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Professional" Version="[17.0, 20.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Enterprise" Version="[17.0, 20.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" DisplayName="Visual Studio core editor" Version="[17.0,)" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="DebuggerEngineExtension" Path="AnyxxCustomVisualizer.vsdconfig" d:Source="File" />
+    <Asset Type="NativeVisualizer" Path="AnyxxCustomVisualizer.natvis" />
+  </Assets>
+</PackageManifest>

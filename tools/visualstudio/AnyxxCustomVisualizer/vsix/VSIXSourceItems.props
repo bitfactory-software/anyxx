@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="14.0">
+  <PropertyGroup>
+	<DllBinDir>..\$(Configuration)\</DllBinDir>
+	<DllSrcDir>..\dll\</DllSrcDir>
+  </PropertyGroup>
+  <ItemGroup>
+	<VSIXSourceItem Include="$(DllBinDir)x64\AnyxxCustomVisualizer.vsdconfig" />
+	<VSIXSourceItem Include="$(DllBinDir)x64\AnyxxCustomVisualizer.dll">
+	  <VSIXSubPath>x64</VSIXSubPath>
+	</VSIXSourceItem>
+	<VSIXSourceItem Include="$(DllSrcDir)AnyxxCustomVisualizer.natvis" />
+  </ItemGroup>
+</Project>

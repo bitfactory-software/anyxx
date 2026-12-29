@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration xmlns="http://schemas.microsoft.com/vstudio/vsdconfig/2008">
+  <NativeComponent
+	ComponentId="{8154A868-53F9-4BEF-8DCE-30E812896A8E}"
+	ComponentLevel="9991500"
+	ModuleName="AnyxxCustomVisualizer.dll">
+	<Class Name="CAnyxxCustomVisualizerService" ClassId="{0A248F7D-9F17-4BE6-8240-48E0650F24D8}" WorkerProcessSupported="true">
+	  <Implements>
+		<InterfaceGroup>
+		  <Filter>
+			<VisualizerId RequiredValue="2D505100-051D-4B0E-8A6A-B0106B3B7D52"/>
+		  </Filter>
+		  <Interface Name="IDkmCustomVisualizer"/>
+		</InterfaceGroup>
+	  </Implements>
+	</Class>
+  </NativeComponent>
+</Configuration>

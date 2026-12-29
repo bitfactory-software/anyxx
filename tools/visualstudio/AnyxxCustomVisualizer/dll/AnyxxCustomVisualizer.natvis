@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+  <Type Name="anyxx::any_&lt;*&gt;">
+	<CustomVisualizer VisualizerId="2D505100-051D-4B0E-8A6A-B0106B3B7D52"/>
+  </Type>
+  <Type Name="anyxx::any&lt;*&gt;">
+	<CustomVisualizer VisualizerId="2D505100-051D-4B0E-8A6A-B0106B3B7D52"/>
+  </Type>
+</AutoVisualizer>
