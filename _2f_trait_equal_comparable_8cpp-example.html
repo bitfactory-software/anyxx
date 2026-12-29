@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_2f_trait_equa
 <div class="line"><span class="comment">// The names for the functions in the model map map are &quot;eq&quot; and &quot;ne&quot;.</span></div>
 <div class="line"><span class="comment">// These functions are then used to implement the operators == and !=</span></div>
 <div class="line"><span class="comment">// in the external interface.</span></div>
-<div class="line"><a id="a0" name="a0"></a><a class="code hl_define" href="group__trait__macros.html#gaf5624cf0eece4d4b6d59dd56e3f19529">TRAIT</a>(equal_comparable, anyxx::dynamic_copyable,</div>
+<div class="line"><a id="a0" name="a0"></a><a class="code hl_define" href="group__trait__macros.html#gaf5624cf0eece4d4b6d59dd56e3f19529">TRAIT</a>(equal_comparable, anyxx::typed_copyable,</div>
 <div class="line">      <span class="comment">// anyxx::self is a magic type that represents the type of the object for</span></div>
 <div class="line">      <span class="comment">// whitch the trait is called. It is used to smooth the differences</span></div>
 <div class="line">      <span class="comment">// between static and dynamic dispatch, so the implemention can be</span></div>
@@ -269,7 +269,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_2f_trait_equa
 <div class="line">  }</div>
 <div class="line">}</div>
 <div class="ttc" id="aanyxx_8hpp_html"><div class="ttname"><a href="anyxx_8hpp.html">anyxx.hpp</a></div><div class="ttdoc">C++ header only library for external polymorphism.</div></div>
-<div class="ttc" id="aclassanyxx_1_1any___html"><div class="ttname"><a href="classanyxx_1_1any__.html">anyxx::any_</a></div><div class="ttdoc">The jacket to control dispatch for external polymorphism.</div><div class="ttdef"><b>Definition</b> any.hpp:46</div></div>
+<div class="ttc" id="aclassanyxx_1_1any___html"><div class="ttname"><a href="classanyxx_1_1any__.html">anyxx::any_</a></div><div class="ttdoc">The jacket to control dispatch for external polymorphism.</div><div class="ttdef"><b>Definition</b> any.hpp:48</div></div>
 <div class="ttc" id="agroup__fn__macros_html_ga8bdd77b05f662162524486ef93be2588"><div class="ttname"><a href="group__fn__macros.html#ga8bdd77b05f662162524486ef93be2588">OP_FREE</a></div><div class="ttdeci">#define OP_FREE(ret, op, name, params, const_)</div><div class="ttdoc">TRAIT operator with default behavior is to call the related friend operator of the model and a progra...</div><div class="ttdef"><b>Definition</b> preprocessor_meta_class.hpp:963</div></div>
 <div class="ttc" id="agroup__fn__macros_html_gabd4e06ddfb85493ad69efa4bdc9313e2"><div class="ttname"><a href="group__fn__macros.html#gabd4e06ddfb85493ad69efa4bdc9313e2">OP_IMPL</a></div><div class="ttdeci">#define OP_IMPL(access, ret, op, name, params, const_,...)</div><div class="ttdoc">TRAIT operator with default behavior.</div><div class="ttdef"><b>Definition</b> preprocessor_meta_class.hpp:990</div></div>
 <div class="ttc" id="agroup__trait__macros_html_gaf5624cf0eece4d4b6d59dd56e3f19529"><div class="ttname"><a href="group__trait__macros.html#gaf5624cf0eece4d4b6d59dd56e3f19529">TRAIT</a></div><div class="ttdeci">#define TRAIT(n, BASE, l)</div><div class="ttdoc">Macro to define the functional behavior for an any_.</div><div class="ttdef"><b>Definition</b> preprocessor_meta_class.hpp:787</div></div>

@@ -215,7 +215,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('signature__han
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="keyword">template</span> &lt;&gt;</div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="keyword">struct </span>translate_sig_map&lt;self&gt; {</div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> AnyValue&gt;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <span class="keyword">using </span>v_table_param = any_&lt;cref, dynamic_copyable&gt;;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  <span class="keyword">using </span>v_table_param = any_&lt;cref, typed_copyable&gt;;</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> AnyValue&gt;</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>  <span class="keyword">using </span>v_table_return = AnyValue;</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Model&gt;</div>
@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('signature__han
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="keyword">template</span> &lt;&gt;</div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="keyword">struct </span>translate_sig_map&lt;self const&amp;&gt; {</div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> AnyValue&gt;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>  <span class="keyword">using </span>v_table_param = <a class="code hl_struct" href="classanyxx_1_1any__.html">any_&lt;cref, dynamic_copyable&gt;</a>;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>  <span class="keyword">using </span>v_table_param = <a class="code hl_struct" href="classanyxx_1_1any__.html">any_&lt;cref, typed_copyable&gt;</a>;</div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> AnyValue&gt;</div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <span class="keyword">using </span>v_table_return = int;  <span class="comment">// dummy</span></div>
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Model&gt;</div>
@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('signature__han
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="keyword">template</span> &lt;&gt;</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="keyword">struct </span>translate_sig_map&lt;self&amp;&gt; {</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> AnyValue&gt;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  <span class="keyword">using </span>v_table_param = <a class="code hl_struct" href="classanyxx_1_1any__.html">any_&lt;mutref, dynamic_copyable&gt;</a>;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  <span class="keyword">using </span>v_table_param = <a class="code hl_struct" href="classanyxx_1_1any__.html">any_&lt;mutref, typed_copyable&gt;</a>;</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> AnyValue&gt;</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>  <span class="keyword">using </span>v_table_return = int;  <span class="comment">// dummy</span></div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Model&gt;</div>
@@ -347,7 +347,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('signature__han
 <div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span><span class="comment">//---</span></div>
 <div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>}  <span class="comment">// namespace anyxx</span></div>
-<div class="ttc" id="aclassanyxx_1_1any___html"><div class="ttname"><a href="classanyxx_1_1any__.html">anyxx::any_</a></div><div class="ttdoc">The jacket to control dispatch for external polymorphism.</div><div class="ttdef"><b>Definition</b> any.hpp:46</div></div>
+<div class="ttc" id="aclassanyxx_1_1any___html"><div class="ttname"><a href="classanyxx_1_1any__.html">anyxx::any_</a></div><div class="ttdoc">The jacket to control dispatch for external polymorphism.</div><div class="ttdef"><b>Definition</b> any.hpp:48</div></div>
 <div class="ttc" id="agroup__casts_html_ga6ab00fc38af2b5d9592492f9f07f18b7"><div class="ttname"><a href="group__casts.html#ga6ab00fc38af2b5d9592492f9f07f18b7">anyxx::any_cast</a></div><div class="ttdeci">decltype(auto) any_cast(Any const &amp;o)</div><div class="ttdoc">Safe downcast to an unerased type using runtime information from the v-Tables.</div><div class="ttdef"><b>Definition</b> any_cast.hpp:13</div></div>
 <div class="ttc" id="astructanyxx_1_1using___html"><div class="ttname"><a href="structanyxx_1_1using__.html">anyxx::using_</a></div><div class="ttdef"><b>Definition</b> using_.hpp:20</div></div>
 </div><!-- fragment --></div><!-- contents -->
