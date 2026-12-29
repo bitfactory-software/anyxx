@@ -92,7 +92,7 @@ struct translate_sig_map {
 template <>
 struct translate_sig_map<self> {
   template <typename AnyValue>
-  using v_table_param = any_<cref, dynamic_copyable>;
+  using v_table_param = any_<cref, typed_copyable>;
   template <typename AnyValue>
   using v_table_return = AnyValue;
   template <typename Model>
@@ -103,7 +103,7 @@ struct translate_sig_map<self> {
 template <>
 struct translate_sig_map<self const&> {
   template <typename AnyValue>
-  using v_table_param = any_<cref, dynamic_copyable>;
+  using v_table_param = any_<cref, typed_copyable>;
   template <typename AnyValue>
   using v_table_return = int;  // dummy
   template <typename Model>
@@ -114,7 +114,7 @@ struct translate_sig_map<self const&> {
 template <>
 struct translate_sig_map<self&> {
   template <typename AnyValue>
-  using v_table_param = any_<mutref, dynamic_copyable>;
+  using v_table_param = any_<mutref, typed_copyable>;
   template <typename AnyValue>
   using v_table_return = int;  // dummy
   template <typename Model>

@@ -8,7 +8,7 @@ namespace anyxx {
 
 TRAIT_TEMPLATE_EX(((Category), (Value), (Ref))
     , view_base
-      , dynamic_copyable, (),
+      , typed_copyable, (),
       (FN_IMPL(public, (any<Category::template iterator, Value, Ref>), begin, (), const,
         () { return std::ranges::begin(self); })),
       ,,,

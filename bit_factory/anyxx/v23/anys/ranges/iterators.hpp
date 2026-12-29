@@ -56,7 +56,7 @@ struct reference_impl<void*, Reference> {
 };
 
 TRAIT_TEMPLATE_EX(
-    ((ValueType), (Reference)), input_iterator, dynamic_copyable, (),
+    ((ValueType), (Reference)), input_iterator, typed_copyable, (),
     (UNARY_OP(anyxx::self&, ++, op_pre_increment, ),
      UNARY_OP(Reference, *, op_dereference, const),
      FN_IMPL(public, bool, equal, (anyxx::self const&), const,

@@ -4,7 +4,7 @@
 
 namespace example_2d {
 
-TRAIT(has_equal, anyxx::dynamic_copyable,
+TRAIT(has_equal, anyxx::typed_copyable,
       (FN_IMPL(
           public, bool, is_equal, (anyxx::self const&), const,
           (T const& y) { return self == y; })))

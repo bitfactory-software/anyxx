@@ -22,7 +22,7 @@ sentinel_for(Range&& range) -> sentinel_for<std::ranges::sentinel_t<Range>,
                                             std::ranges::iterator_t<Range>>;
 
 TRAIT_TEMPLATE_EX(
-    ((ValueType), (Reference)), sentinel, dynamic_copyable, (),
+    ((ValueType), (Reference)), sentinel, typed_copyable, (),
     (FN_IMPL(
         public, bool, equal_to_iterator,
         ((any_<anyxx::cref, input_iterator, ValueType, Reference> const&)),
