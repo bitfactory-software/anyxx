@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+  <Type Name="anyxx::any_&lt;*&gt;">
+	<DisplayString Optional="true" Condition="v_table_ != 0">
+	  any_ (typed)
+	</DisplayString>
+	<DisplayString>any_ (no runtime type info)</DisplayString>
+	<Expand>
+	  <Item Name="[type_info]" Optional="true">v_table_-&gt;type_info_</Item>
+	  <Item Name="[vtable]" Optional="true">v_table_</Item>
+	</Expand>
+  </Type>
+
+  <Type Name="anyxx::any&lt;*&gt;">
+	<DisplayString Optional="true" Condition="v_table_ != 0">
+	  any (typed)
+	</DisplayString>
+	<DisplayString>any (no runtime type info)</DisplayString>
+	<Expand>
+	  <Item Name="[type_info]" Optional="true">v_table_-&gt;type_info_</Item>
+	  <Item Name="[vtable]" Optional="true">v_table_</Item>
+	</Expand>
+  </Type>
+</AutoVisualizer>

@@ -50,4 +50,17 @@ The combination of static and dynamic dispatch enables
 - a hybrid usage of `std::variant` and **type erasure** to balance performance and coupling.
 - C++0x-like concept maps for static and dynamic customization points and default behavior.
 
+## Visual Studio debugger visualization (Natvis)
+
+This repository includes `anyxx.natvis` to show the erased runtime type for `anyxx::any_` and `anyxx::any` in the MSVC debugger.
+
+### Usage
+- If you open this repository as a CMake project in Visual Studio, keep `anyxx.natvis` in the workspace root (next to `CMakeLists.txt`).
+- Start debugging and inspect an `anyxx::any_` or `anyxx::any` value.
+- The debugger shows runtime type information from `v_table->type_info_` (without calling methods in Natvis).
+- If Natvis is not picked up automatically, copy `anyxx.natvis` to your Visual Studio visualizers folder (for example `%USERPROFILE%\Documents\Visual Studio 2022\Visualizers`).
+
+### Note
+- Runtime type display is available when the selected trait provides type information in its v-table (for example typed traits based on `ANY_CLASS_TYPE_INFO`).
+
 Docs and Online Examples are available at [https://www.alexweb.io/anyxx/](https://www.alexweb.io/anyxx/)
