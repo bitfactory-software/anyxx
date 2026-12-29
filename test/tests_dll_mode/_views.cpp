@@ -1,4 +1,5 @@
-﻿#include <bit_factory/anyxx.hpp>
+﻿#include <algorithm>
+#include <bit_factory/anyxx.hpp>
 #include <bit_factory/anyxx/anys/ranges.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <list>
@@ -30,8 +31,8 @@ class container {
 
 static_assert(std::ranges::bidirectional_range<
               xx::any<xx::view, xx::bidirectional, int const, int const&>>);
-static_assert(
-    std::ranges::view<xx::any<xx::view, xx::bidirectional, int const, int const&>>);
+static_assert(std::ranges::view<
+              xx::any<xx::view, xx::bidirectional, int const, int const&>>);
 
 TEST_CASE("talk_23_5_any_view") {
   using namespace std::views;
@@ -48,6 +49,15 @@ TEST_CASE("talk_23_5_any_view") {
     } else {
       CHECK(++it == v.end());
     }
+    CHECK(!v.empty());
+    CHECK(v.front() == 1);
+    CHECK((v | std::views::take(1)).front() == 1);
+    if (i == 2) {
+      CHECK(std::ranges::fold_right(v | std::views::take(1), 0, std::plus{}) ==
+            1);
+    } else {
+      CHECK(std::ranges::fold_right(v | std::views::drop(1), 0, std::plus{}) ==
+            14);
+    }
   }
 }
-

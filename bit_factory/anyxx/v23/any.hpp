@@ -41,9 +41,11 @@ namespace anyxx {
 /// v-Table).
 template <is_proxy Proxy, template <typename...> typename Trait,
           typename... Args>
-class ANYXX_USE_EBO any_ : public v_table_holder<Proxy, Trait<Args...>>,
-                           public Trait<Args...>,
-                           public trait_facade_decorator<Trait<Args...>> {
+class ANYXX_USE_EBO any_
+    : public v_table_holder<Proxy, Trait<Args...>>,
+      public Trait<Args...>,
+      public trait_facade_decorator<Trait<Args...>,
+                                    any_<Proxy, Trait, Args...>> {
  public:
   using proxy_t = Proxy;
   using trait_t = Trait<Args...>;
