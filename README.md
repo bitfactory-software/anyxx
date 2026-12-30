@@ -76,7 +76,6 @@ Use the **Anyxx Debug Visualizer** VSIX to inspect `anyxx::any_` and `anyxx::any
 ### Visualizer package
 - The visualizer includes a debugger engine extension (`IDkmCustomVisualizer`) and a package-provided Natvis registration.
 - Runtime type display requires the selected trait to provide type information in its v-table (for example typed traits based on `ANY_CLASS_TYPE_INFO`).
-- `anyxx::debug::inspect_any(...)` (header `bit_factory/anyxx/any_debug_view.hpp`) also exposes a stable debug view with type-info pointer, payload pointer, and v-table pointer.
 - Install by double-clicking the `.vsix`, then in VSIX Installer choose your Visual Studio 2026 instance if prompted and complete the install.
 - If no VS instance is shown in VSIX Installer, the package target range/ID does not match your installation; rebuild with updated manifest and retry.
 - The extension reads the MSVC decorated RTTI name from the v-table's `type_info_`, undecorates it with `dbghelp.dll`, and asks the C++ expression evaluator to display the erased payload cast to that concrete type.
