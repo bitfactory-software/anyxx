@@ -56,30 +56,10 @@ are available at [https://www.alexweb.io/anyxx/](https://www.alexweb.io/anyxx/)
 
 ## Visual Studio debugger visualization
 
-Use the **Anyxx Debug Visualizer** VSIX to inspect `anyxx::any_` and `anyxx::any` values in Visual Studio.
+The **Any++ Debug Visualizer** VSIX displays `anyxx::any_` and `anyxx::any` values with their unerased concrete type.
 
-### Build and install
-- Open `tools/visualstudio/AnyxxDebugVisualizer/AnyxxDebugVisualizer.sln`.
-- Build the solution in Debug or Release mode.
-- Install the generated VSIX:
-  - Debug: `tools/visualstudio/AnyxxDebugVisualizer/vsix/bin/Debug/AnyxxDebugVisualizer.vsix`
-  - Release: `tools/visualstudio/AnyxxDebugVisualizer/vsix/bin/Release/AnyxxDebugVisualizer.vsix`
-- Restart Visual Studio after installing or updating the extension.
+See [Any++ Debug Visualizer](docs/DebugVisualizer.md) for build, installation, usage, requirements, and troubleshooting information.
 
-### Usage
 > [!WARNING]
-> The visualizer does not work with types declared in anonymous namespaces. Use a named namespace for concrete types that you want to inspect.
-
-- Start debugging and inspect an `anyxx::any_` or `anyxx::any` value.
-- The root row shows the Anyxx type with the unerased concrete type.
-- Expand `proxy ptr` to inspect the payload pointer.
-- Expand `proxy unerased` to inspect the concrete object fields.
-- The debugger also retains the native raw view.
-
-### Visualizer package
-- The visualizer includes a debugger engine extension (`IDkmCustomVisualizer`) and a package-provided Natvis registration.
-- Runtime type display requires the selected trait to provide type information in its v-table (for example typed traits based on `ANY_CLASS_TYPE_INFO`).
-- Install by double-clicking the `.vsix`, then in VSIX Installer choose your Visual Studio 2026 instance if prompted and complete the install.
-- If no VS instance is shown in VSIX Installer, the package target range/ID does not match your installation; rebuild with updated manifest and retry.
-- The extension reads the MSVC decorated RTTI name from the v-table's `type_info_`, undecorates it with `dbghelp.dll`, and asks the C++ expression evaluator to display the erased payload cast to that concrete type.
+> The visualizer does not work with concrete types declared in anonymous namespaces. Use a named namespace for types that you want to inspect.
 

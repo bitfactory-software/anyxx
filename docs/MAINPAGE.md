@@ -183,7 +183,13 @@ to handle a fixed set of types efficiently, but also allow for runtime extension
 "vany" is a modern, safer, and extensible ~~variant~~ version of OLEVariant and QVariant.
 
 
-More Examples ☞ \ref talk_meeting_cpp26
+### More Examples 
+
+☞ \ref talk_meeting_cpp26
+
+### Any++ Visual Studio debugger extension.
+
+☞ \ref debug_visualizer : Build, install, and use the Any++ Visual Studio debugger extension to show `anyxx::any_` and `anyxx::any` values with their unerased concrete type.
 
 ### Available on vcpkg:
 
