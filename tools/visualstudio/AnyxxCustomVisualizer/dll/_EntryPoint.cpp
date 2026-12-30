@@ -317,6 +317,38 @@ HRESULT EvaluateRawObject(
   return EvaluateAsExpression(pVisualizedExpression, expression, ppResultObject);
 }
 
+HRESULT EvaluateProxyPointerObject(
+	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
+	_Deref_out_opt_ Evaluation::DkmEvaluationResult** ppResultObject) {
+  auto* pRoot = GetRootVisualizedExpression(pVisualizedExpression);
+  if (pRoot == nullptr || pRoot->FullName() == nullptr ||
+	  pRoot->FullName()->Value() == nullptr) {
+	return E_NOTIMPL;
+  }
+
+  static const wchar_t* pointerExpressionTemplates[] = {
+	  L"(%s).proxy_.ptr_",
+	  L"(%s).proxy_.ptr",
+	  L"(%s).proxy_._Ptr",
+	  L"(%s).proxy_",
+  };
+
+  for (const auto* pointerExpressionTemplate : pointerExpressionTemplates) {
+	CString expression;
+	expression.Format(pointerExpressionTemplate, pRoot->FullName()->Value());
+
+	CComPtr<DkmEvaluationResult> pResult;
+	HRESULT hr = EvaluateAsExpression(pVisualizedExpression, expression, &pResult);
+	if (FAILED(hr)) continue;
+	if (DkmSuccessEvaluationResult::TryCast(pResult) == nullptr) continue;
+
+	*ppResultObject = pResult.Detach();
+	return S_OK;
+  }
+
+  return E_NOTIMPL;
+}
+
 HRESULT CreateSuccessResultWithDisplay(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_In_ Evaluation::DkmSuccessEvaluationResult* pSource,
@@ -375,12 +407,28 @@ CString GetShortTypeName(DkmString* pType) {
   return typeName;
 }
 
+CString NormalizeRootDisplayName(DkmString* pName) {
+  if (pName == nullptr || pName->Value() == nullptr) return L"";
+
+  CString name(pName->Value());
+  name.Trim();
+  if (name.GetLength() >= 2 && name[0] == L'(' &&
+      name[name.GetLength() - 1] == L')') {
+    name = name.Mid(1, name.GetLength() - 2);
+    name.Trim();
+  }
+
+  return name;
+}
+
 HRESULT CreateSyntheticChild(
 	_In_ Evaluation::DkmVisualizedExpression* pParent,
 	_In_ UINT32 index,
 	_Deref_out_ Evaluation::DkmChildVisualizedExpression** ppChild) {
   CComPtr<DkmEvaluationResult> pBackingResult;
-  HRESULT hr = EvaluateCastedObject(pParent, &pBackingResult);
+  HRESULT hr = index == 0
+	  ? EvaluateProxyPointerObject(pParent, &pBackingResult)
+	  : EvaluateCastedObject(pParent, &pBackingResult);
   if (FAILED(hr)) return hr;
 
   CComPtr<DkmSuccessEvaluationResult> pSuccess =
@@ -388,8 +436,9 @@ HRESULT CreateSyntheticChild(
   if (pSuccess == nullptr) return E_NOTIMPL;
 
   CComPtr<DkmSuccessEvaluationResult> pDisplayResult;
+  const wchar_t* displayName = index == 0 ? L"proxy ptr" : L"proxy unerased";
   hr = CreateSuccessResultWithDisplay(
-	  pParent, pSuccess, L"proxy(unerased)", nullptr, &pDisplayResult);
+	  pParent, pSuccess, displayName, nullptr, &pDisplayResult);
   if (FAILED(hr)) return hr;
 
   return DkmChildVisualizedExpression::Create(
@@ -403,7 +452,7 @@ HRESULT CreateSyntheticChildren(
 	_In_ UINT32 startIndex,
 	_In_ UINT32 count,
 	_Out_ DkmArray<Evaluation::DkmChildVisualizedExpression*>* pItems) {
-  constexpr UINT32 totalCount = 1;
+  constexpr UINT32 totalCount = 2;
   if (startIndex >= totalCount || count == 0) {
 	pItems->Length = 0;
 	pItems->Members = nullptr;
@@ -497,9 +546,14 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::EvaluateVisualizedExpre
 						  ? pCastedSuccess->Value()->Value()
 						  : L"{}");
 
+  CString displayName = NormalizeRootDisplayName(pRawSuccess->Name());
+  const wchar_t* pDisplayName = displayName.IsEmpty()
+							   ? pRawSuccess->Name()->Value()
+							   : displayName.GetString();
+
   CComPtr<DkmSuccessEvaluationResult> pSummary;
   hr = CreateSuccessResultWithDisplay(
-	  pVisualizedExpression, pRawSuccess, pRawSuccess->Name()->Value(),
+	  pVisualizedExpression, pRawSuccess, pDisplayName,
 	  summaryValue, &pSummary);
   if (FAILED(hr)) return hr;
 
@@ -522,10 +576,12 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::UseDefaultEvaluationBeh
 	if (ppDefaultEvaluationResult == nullptr) return S_OK;
 
 	if (IsSyntheticChild(pVisualizedExpression)) {
-	  CComPtr<DkmEvaluationResult> pCastedResult;
-	  HRESULT hr = EvaluateCastedObject(pVisualizedExpression, &pCastedResult);
+	  CComPtr<DkmEvaluationResult> pSyntheticResult;
+	  HRESULT hr = pChild->Index() == 0
+		  ? EvaluateProxyPointerObject(pVisualizedExpression, &pSyntheticResult)
+		  : EvaluateCastedObject(pVisualizedExpression, &pSyntheticResult);
 	  if (FAILED(hr)) return hr;
-	  return pCastedResult.CopyTo(ppDefaultEvaluationResult);
+	  return pSyntheticResult.CopyTo(ppDefaultEvaluationResult);
 	}
 
 	return pChild->EvaluationResult()->QueryInterface(
@@ -561,7 +617,7 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetChildren(
 	if (FAILED(hr)) return hr;
 
 	return DkmEvaluationResultEnumContext::Create(
-		1, pVisualizedExpression->StackFrame(), pInspectionContext,
+		2, pVisualizedExpression->StackFrame(), pInspectionContext,
 		DkmDataItem::Null(), ppEnumContext);
   }
 
@@ -570,8 +626,8 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetChildren(
   auto* pChild = DkmChildVisualizedExpression::TryCast(pVisualizedExpression);
   CComPtr<DkmEvaluationResult> pBackingResult;
   HRESULT hr = pChild->Index() == 0
-	  ? EvaluateCastedObject(pVisualizedExpression, &pBackingResult)
-	  : EvaluateRawObject(pVisualizedExpression, &pBackingResult);
+	  ? EvaluateProxyPointerObject(pVisualizedExpression, &pBackingResult)
+	  : EvaluateCastedObject(pVisualizedExpression, &pBackingResult);
   if (FAILED(hr)) return hr;
 
   CAutoDkmArray<DkmEvaluationResult*> backingChildren;
@@ -622,6 +678,8 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::SetValueAsString(
   if (pChild != nullptr && !IsSyntheticChild(pVisualizedExpression)) {
 	pDefaultResult = pChild->EvaluationResult();
   } else if (pChild != nullptr && pChild->Index() == 0) {
+	hr = EvaluateProxyPointerObject(pVisualizedExpression, &pDefaultResult);
+  } else if (pChild != nullptr && pChild->Index() == 1) {
 	hr = EvaluateCastedObject(pVisualizedExpression, &pDefaultResult);
   } else {
 	hr = EvaluateRawObject(pVisualizedExpression, &pDefaultResult);
@@ -641,6 +699,8 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetUnderlyingString(
   if (pChild != nullptr && !IsSyntheticChild(pVisualizedExpression)) {
 	pDefaultResult = pChild->EvaluationResult();
   } else if (pChild != nullptr && pChild->Index() == 0) {
+	hr = EvaluateProxyPointerObject(pVisualizedExpression, &pDefaultResult);
+  } else if (pChild != nullptr && pChild->Index() == 1) {
 	hr = EvaluateCastedObject(pVisualizedExpression, &pDefaultResult);
   } else {
 	hr = EvaluateRawObject(pVisualizedExpression, &pDefaultResult);
