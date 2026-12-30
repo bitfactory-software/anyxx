@@ -67,6 +67,9 @@ Use the **Anyxx Debug Visualizer** VSIX to inspect `anyxx::any_` and `anyxx::any
 - Restart Visual Studio after installing or updating the extension.
 
 ### Usage
+> [!WARNING]
+> The visualizer does not work with types declared in anonymous namespaces. Use a named namespace for concrete types that you want to inspect.
+
 - Start debugging and inspect an `anyxx::any_` or `anyxx::any` value.
 - The root row shows the Anyxx type with the unerased concrete type.
 - Expand `proxy ptr` to inspect the payload pointer.
