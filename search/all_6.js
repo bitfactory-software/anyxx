@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['7_3a_20vany_0',['Showcase 7: vany',['../index.html#autotoc_md7',1,'']]]
+  ['7_3a_20vany_0',['Showcase 7: vany',['../index.html#autotoc_md11',1,'']]]
 ];

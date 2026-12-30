@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['factory_0',['Showcase 5: Crosscast + Factory',['../index.html#autotoc_md5',1,'']]],
+  ['factory_0',['Showcase 5: Crosscast + Factory',['../index.html#autotoc_md9',1,'']]],
   ['factory_1',['factory',['../classanyxx_1_1factory.html',1,'anyxx']]],
   ['factory_20and_20crosscast_2',['Case Study: factory and crosscast',['../talk_meeting_cpp26_sample_08_factory_and_crosscast.html',1,'talk_meeting_cpp26']]],
   ['fancy_20expression_20tree_3',['Vany Multi Dispatch: Fancy Expression Tree',['../talk_meeting_cpp26_sample_12_fancy_expression_tree.html',1,'talk_meeting_cpp26']]],
