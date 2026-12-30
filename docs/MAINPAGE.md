@@ -26,7 +26,9 @@
 [![CI](https://github.com/bitfactory-software/anyxx/actions/workflows/ci.yml/badge.svg)](https://github.com/bitfactory-software/anyxx/actions/workflows/ci.yml)
 [![Static Badge](https://img.shields.io/badge/docs-Any%2B%2B-blue)](https://www.alexweb.io/anyxx/)
 
-<img width="600" alt="Any++" src="https://raw.githubusercontent.com/bitfactory-software/anyxx/master/docs/any%2B%2Bimg.jpg" />
+<img width="600" alt="Any++" src="https://raw.githubusercontent.com/bitfactory-software/anyxx/master/docs/any%2B%2Bimg.jpg" />Get-FileHash .\AnyxxDebugVisualizer.vsix -Algorithm SHA256 |
+ForEach-Object { "$($_.Hash) *$($_.Path | Split-Path -Leaf)" } |
+Set-Content .\SHA256SUMS.txt
 
 **Any++** enhances the well-known *boost::any* and *std::any* with:
 

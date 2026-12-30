@@ -6,12 +6,24 @@ The **Any++ Debug Visualizer** is a Visual Studio VSIX that displays `anyxx::any
 
 ## Build and install
 
+### Build from source
+
 1. Open `tools/visualstudio/AnyxxDebugVisualizer/AnyxxDebugVisualizer.sln`.
 2. Build the solution in Debug or Release mode.
 3. Install the generated VSIX:
    - Debug: `tools/visualstudio/AnyxxDebugVisualizer/vsix/bin/Debug/AnyxxDebugVisualizer.vsix`
    - Release: `tools/visualstudio/AnyxxDebugVisualizer/vsix/bin/Release/AnyxxDebugVisualizer.vsix`
 4. Restart Visual Studio after installing or updating the extension.
+
+### Install from GitHub Release
+
+1. Download `AnyxxDebugVisualizer.vsix` from the release assets.
+2. (Optional) Verify `SHA256SUMS.txt`:
+   - PowerShell: `Get-FileHash .\AnyxxDebugVisualizer.vsix -Algorithm SHA256`
+   - Compare the printed hash with the entry in `SHA256SUMS.txt`.
+3. Close all Visual Studio instances.
+4. Double-click `AnyxxDebugVisualizer.vsix` and complete the VSIX installer.
+5. Reopen Visual Studio.
 
 ## Usage
 
