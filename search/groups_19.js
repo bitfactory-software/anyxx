@@ -1,20 +1,11 @@
 var searchData=
 [
-  ['v_5ftable_0',['v_table',['../md_docs_2terms__and__definitions.html#autotoc_md34',1,'']]],
-  ['v_5ftable_20data_1',['v_table data',['../md_docs_2terms__and__definitions.html#autotoc_md36',1,'']]],
-  ['v_5ftable_20instance_2',['v_table instance',['../md_docs_2terms__and__definitions.html#autotoc_md35',1,'']]],
-  ['val_3a_3',['Using val:',['../talk_meeting_cpp26_sample_01_val.html',1,'talk_meeting_cpp26']]],
-  ['vany_4',['vany',['../talk_meeting_cpp26_sample_11_vany.html',1,'Open Variant Dispatch: vany'],['../index.html#autotoc_md11',1,'Showcase 7: vany']]],
-  ['vany_20multi_20dispatch_3a_20fancy_20expression_20tree_5',['Vany Multi Dispatch: Fancy Expression Tree',['../talk_meeting_cpp26_sample_12_fancy_expression_tree.html',1,'talk_meeting_cpp26']]],
-  ['variant_20dispatch_3a_20vany_6',['Open Variant Dispatch: vany',['../talk_meeting_cpp26_sample_11_vany.html',1,'talk_meeting_cpp26']]],
-  ['vcpkg_3a_7',['Available on vcpkg:',['../index.html#autotoc_md14',1,'']]],
-  ['versus_20typed_5fany_8',['&apos;any&apos; Versus &apos;typed_any&apos;',['../md_docs_2terms__and__definitions.html#autotoc_md39',1,'']]],
-  ['video_9',['Video',['../talk_meeting_cpp26.html#autotoc_md26',1,'']]],
-  ['view_10',['any view',['../talk_meeting_cpp26_sample_05_view.html',1,'talk_meeting_cpp26']]],
-  ['visitor_11',['Showcase 4: No Visitor!',['../index.html#autotoc_md8',1,'']]],
-  ['visitors_20open_20dispatch_12',['Visitors! Open Dispatch',['../talk_meeting_cpp26_sample_09_no_visitors.html',1,'talk_meeting_cpp26']]],
-  ['visual_20studio_20debugger_20extension_13',['Any++ Visual Studio debugger extension.',['../index.html#autotoc_md13',1,'']]],
-  ['visualizer_14',['Any++ Debug Visualizer',['../debug_visualizer.html',1,'']]],
-  ['vs_20downcast_15',['&apos;Upcast&apos; vs &apos;Downcast&apos;',['../md_docs_2terms__and__definitions.html#autotoc_md41',1,'']]],
-  ['vs_20dynamic_20cast_16',['Static Cast vs Dynamic Cast',['../md_docs_2terms__and__definitions.html#autotoc_md40',1,'']]]
+  ['upcast_20vs_20downcast_0',['&apos;Upcast&apos; vs &apos;Downcast&apos;',['../md_docs_2terms__and__definitions.html#autotoc_md43',1,'']]],
+  ['usage_1',['Usage',['../debug_visualizer.html#autotoc_md4',1,'']]],
+  ['usage_20in_20cmakelists_20txt_3a_2',['Usage in CMakeLists.txt:',['../index.html#autotoc_md17',1,'']]],
+  ['using_20any_20pure_3',['Using &quot;any&quot; Pure',['../talk_meeting_cpp26_sample_03_any.html',1,'talk_meeting_cpp26']]],
+  ['using_20cref_3a_4',['Using cref:',['../talk_meeting_cpp26_sample_01_ref.html',1,'talk_meeting_cpp26']]],
+  ['using_20shared_5',['Using shared',['../talk_meeting_cpp26_sample_01_ptr.html',1,'talk_meeting_cpp26']]],
+  ['using_20shared_20and_20weak_6',['Using shared and weak',['../talk_meeting_cpp26_sample_02_shared_weak.html',1,'talk_meeting_cpp26']]],
+  ['using_20val_3a_7',['Using val:',['../talk_meeting_cpp26_sample_01_val.html',1,'talk_meeting_cpp26']]]
 ];

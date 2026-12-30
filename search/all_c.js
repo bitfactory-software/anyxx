@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['factory_0',['Showcase 5: Crosscast + Factory',['../index.html#autotoc_md9',1,'']]],
+  ['factory_0',['Showcase 5: Crosscast + Factory',['../index.html#autotoc_md11',1,'']]],
   ['factory_1',['factory',['../classanyxx_1_1factory.html',1,'anyxx']]],
   ['factory_20and_20crosscast_2',['Case Study: factory and crosscast',['../talk_meeting_cpp26_sample_08_factory_and_crosscast.html',1,'talk_meeting_cpp26']]],
   ['fancy_20expression_20tree_3',['Vany Multi Dispatch: Fancy Expression Tree',['../talk_meeting_cpp26_sample_12_fancy_expression_tree.html',1,'talk_meeting_cpp26']]],
@@ -17,5 +17,7 @@ var searchData=
   ['fn_5fstatic_5fpure_14',['FN_STATIC_PURE',['../group__trait__macros.html#ga2feb8c4be4ce280d61c8c1a3e068b6ee',1,'preprocessor_meta_class.hpp']]],
   ['for_20crosscast_15',['META_CLASS macros for crosscast',['../group__meta__class__macros.html',1,'']]],
   ['for_20spaceship_20operator_16',['Open Multi Dispatch for Spaceship Operator',['../talk_meeting_cpp26_sample_10_spaceship.html',1,'talk_meeting_cpp26']]],
-  ['function_17',['any function',['../talk_meeting_cpp26_sample_04_functiom.html',1,'talk_meeting_cpp26']]]
+  ['from_20github_20release_17',['Install from GitHub Release',['../debug_visualizer.html#autotoc_md3',1,'']]],
+  ['from_20source_18',['Build from source',['../debug_visualizer.html#autotoc_md2',1,'']]],
+  ['function_19',['any function',['../talk_meeting_cpp26_sample_04_functiom.html',1,'talk_meeting_cpp26']]]
 ];

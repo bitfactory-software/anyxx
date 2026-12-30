@@ -12,9 +12,9 @@ var searchData=
   ['any_20function_9',['any function',['../talk_meeting_cpp26_sample_04_functiom.html',1,'talk_meeting_cpp26']]],
   ['any_20pure_10',['Using &quot;any&quot; Pure',['../talk_meeting_cpp26_sample_03_any.html',1,'talk_meeting_cpp26']]],
   ['any_20type_20erased_20proxy_20s_11',['&lt;span class=&quot;tt&quot;&gt;Any++&lt;/span&gt; Type Erased &lt;span class=&quot;tt&quot;&gt;Proxy&lt;/span&gt;*s',['../md_docs_2Proxy__overview.html',1,'']]],
-  ['any_20versus_20typed_5fany_12',['&apos;any&apos; Versus &apos;typed_any&apos;',['../md_docs_2terms__and__definitions.html#autotoc_md39',1,'']]],
+  ['any_20versus_20typed_5fany_12',['&apos;any&apos; Versus &apos;typed_any&apos;',['../md_docs_2terms__and__definitions.html#autotoc_md41',1,'']]],
   ['any_20view_13',['any view',['../talk_meeting_cpp26_sample_05_view.html',1,'talk_meeting_cpp26']]],
-  ['any_20visual_20studio_20debugger_20extension_14',['Any++ Visual Studio debugger extension.',['../index.html#autotoc_md13',1,'']]],
+  ['any_20visual_20studio_20debugger_20extension_14',['Any++ Visual Studio debugger extension.',['../index.html#autotoc_md15',1,'']]],
   ['at_20meeting_20c_202026_3a_20static_20and_20dynamic_20polymorphism_20in_20c_2023_20and_20beyond_15',['Talk at Meeting C++ 2026: Static and Dynamic Polymorphism in C++23 and beyond',['../talk_meeting_cpp26.html',1,'']]],
-  ['available_20on_20vcpkg_3a_16',['Available on vcpkg:',['../index.html#autotoc_md14',1,'']]]
+  ['available_20on_20vcpkg_3a_16',['Available on vcpkg:',['../index.html#autotoc_md16',1,'']]]
 ];

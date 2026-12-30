@@ -1,10 +1,11 @@
 var searchData=
 [
-  ['performance_20compared_0',['Runtime Performance compared',['../index.html#autotoc_md17',1,'']]],
-  ['polymorphism_1',['Introduction to Internal and External Polymorphism',['../talk_meeting_cpp26_sample_01_.html',1,'talk_meeting_cpp26']]],
-  ['polymorphism_20in_20c_2023_20and_20beyond_2',['Talk at Meeting C++ 2026: Static and Dynamic Polymorphism in C++23 and beyond',['../talk_meeting_cpp26.html',1,'']]],
-  ['polymorphism_20in_20c_2026_3',['External Polymorphism in C++26',['../md_docs_2scetch_01c_09_0926_01reflection.html',1,'']]],
-  ['proxy_4',['Proxy',['../md_docs_2terms__and__definitions.html#autotoc_md38',1,'']]],
-  ['proxy_20s_5',['&lt;span class=&quot;tt&quot;&gt;Any++&lt;/span&gt; Type Erased &lt;span class=&quot;tt&quot;&gt;Proxy&lt;/span&gt;*s',['../md_docs_2Proxy__overview.html',1,'']]],
-  ['pure_6',['Using &quot;any&quot; Pure',['../talk_meeting_cpp26_sample_03_any.html',1,'talk_meeting_cpp26']]]
+  ['of_20any_0',['Terms and Definitions in Context of &lt;span class=&quot;tt&quot;&gt;Any++&lt;/span&gt;',['../md_docs_2terms__and__definitions.html',1,'']]],
+  ['on_20vcpkg_3a_1',['Available on vcpkg:',['../index.html#autotoc_md16',1,'']]],
+  ['open_20dispatch_2',['Visitors! Open Dispatch',['../talk_meeting_cpp26_sample_09_no_visitors.html',1,'talk_meeting_cpp26']]],
+  ['open_20dispatch_20dispatch_5ftable_20dispatch_5ftable_20instance_20multi_20dispatch_20matrix_3',['open dispatch, dispatch_table, dispatch_table instance, multi dispatch matrix',['../md_docs_2terms__and__definitions.html#autotoc_md39',1,'']]],
+  ['open_20multi_20dispatch_20for_20spaceship_20operator_4',['Open Multi Dispatch for Spaceship Operator',['../talk_meeting_cpp26_sample_10_spaceship.html',1,'talk_meeting_cpp26']]],
+  ['open_20variant_20dispatch_3a_20vany_5',['Open Variant Dispatch: vany',['../talk_meeting_cpp26_sample_11_vany.html',1,'talk_meeting_cpp26']]],
+  ['operator_6',['Operator',['../talk_meeting_cpp26_sample_10_spaceship.html',1,'Open Multi Dispatch for Spaceship Operator'],['../index.html#autotoc_md9',1,'Showcase 3: Type Erased Binary Operator']]],
+  ['overview_7',['Overview',['../md_docs_2Proxy__overview.html#autotoc_md22',1,'']]]
 ];

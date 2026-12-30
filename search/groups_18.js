@@ -1,11 +1,17 @@
 var searchData=
 [
-  ['upcast_20vs_20downcast_0',['&apos;Upcast&apos; vs &apos;Downcast&apos;',['../md_docs_2terms__and__definitions.html#autotoc_md41',1,'']]],
-  ['usage_1',['Usage',['../debug_visualizer.html#autotoc_md2',1,'']]],
-  ['usage_20in_20cmakelists_20txt_3a_2',['Usage in CMakeLists.txt:',['../index.html#autotoc_md15',1,'']]],
-  ['using_20any_20pure_3',['Using &quot;any&quot; Pure',['../talk_meeting_cpp26_sample_03_any.html',1,'talk_meeting_cpp26']]],
-  ['using_20cref_3a_4',['Using cref:',['../talk_meeting_cpp26_sample_01_ref.html',1,'talk_meeting_cpp26']]],
-  ['using_20shared_5',['Using shared',['../talk_meeting_cpp26_sample_01_ptr.html',1,'talk_meeting_cpp26']]],
-  ['using_20shared_20and_20weak_6',['Using shared and weak',['../talk_meeting_cpp26_sample_02_shared_weak.html',1,'talk_meeting_cpp26']]],
-  ['using_20val_3a_7',['Using val:',['../talk_meeting_cpp26_sample_01_val.html',1,'talk_meeting_cpp26']]]
+  ['talk_20at_20meeting_20c_202026_3a_20static_20and_20dynamic_20polymorphism_20in_20c_2023_20and_20beyond_0',['Talk at Meeting C++ 2026: Static and Dynamic Polymorphism in C++23 and beyond',['../talk_meeting_cpp26.html',1,'']]],
+  ['terms_20and_20definitions_20in_20context_20of_20any_1',['Terms and Definitions in Context of &lt;span class=&quot;tt&quot;&gt;Any++&lt;/span&gt;',['../md_docs_2terms__and__definitions.html',1,'']]],
+  ['the_20repo_3a_2',['Clone the repo:',['../index.html#autotoc_md18',1,'']]],
+  ['to_20internal_20and_20external_20polymorphism_3',['Introduction to Internal and External Polymorphism',['../talk_meeting_cpp26_sample_01_.html',1,'talk_meeting_cpp26']]],
+  ['trait_4',['Trait',['../md_docs_2terms__and__definitions.html#autotoc_md32',1,'']]],
+  ['trait_20jacket_5',['Trait jacket',['../md_docs_2terms__and__definitions.html#autotoc_md33',1,'']]],
+  ['trait_20map_6',['Trait Map',['../index.html#autotoc_md7',1,'Showcase 1: Trait Map'],['../index.html#autotoc_md8',1,'Showcase 2: Trait Map']]],
+  ['trait_5fas_3a_7',['trait_as:',['../talk_meeting_cpp26_sample_06_trait_as.html',1,'talk_meeting_cpp26']]],
+  ['tree_8',['Vany Multi Dispatch: Fancy Expression Tree',['../talk_meeting_cpp26_sample_12_fancy_expression_tree.html',1,'talk_meeting_cpp26']]],
+  ['troubleshooting_9',['Troubleshooting',['../debug_visualizer.html#autotoc_md6',1,'']]],
+  ['txt_3a_10',['Usage in CMakeLists.txt:',['../index.html#autotoc_md17',1,'']]],
+  ['type_20erased_20binary_20operator_11',['Showcase 3: Type Erased Binary Operator',['../index.html#autotoc_md9',1,'']]],
+  ['type_20erased_20proxy_20s_12',['&lt;span class=&quot;tt&quot;&gt;Any++&lt;/span&gt; Type Erased &lt;span class=&quot;tt&quot;&gt;Proxy&lt;/span&gt;*s',['../md_docs_2Proxy__overview.html',1,'']]],
+  ['typed_5fany_13',['&apos;any&apos; Versus &apos;typed_any&apos;',['../md_docs_2terms__and__definitions.html#autotoc_md41',1,'']]]
 ];

@@ -14,9 +14,9 @@ var searchData=
   ['any_20function_11',['any function',['../talk_meeting_cpp26_sample_04_functiom.html',1,'talk_meeting_cpp26']]],
   ['any_20pure_12',['Using &quot;any&quot; Pure',['../talk_meeting_cpp26_sample_03_any.html',1,'talk_meeting_cpp26']]],
   ['any_20type_20erased_20proxy_20s_13',['&lt;span class=&quot;tt&quot;&gt;Any++&lt;/span&gt; Type Erased &lt;span class=&quot;tt&quot;&gt;Proxy&lt;/span&gt;*s',['../md_docs_2Proxy__overview.html',1,'']]],
-  ['any_20versus_20typed_5fany_14',['&apos;any&apos; Versus &apos;typed_any&apos;',['../md_docs_2terms__and__definitions.html#autotoc_md39',1,'']]],
+  ['any_20versus_20typed_5fany_14',['&apos;any&apos; Versus &apos;typed_any&apos;',['../md_docs_2terms__and__definitions.html#autotoc_md41',1,'']]],
   ['any_20view_15',['any view',['../talk_meeting_cpp26_sample_05_view.html',1,'talk_meeting_cpp26']]],
-  ['any_20visual_20studio_20debugger_20extension_16',['Any++ Visual Studio debugger extension.',['../index.html#autotoc_md13',1,'']]],
+  ['any_20visual_20studio_20debugger_20extension_16',['Any++ Visual Studio debugger extension.',['../index.html#autotoc_md15',1,'']]],
   ['any_5f_17',['any_',['../classanyxx_1_1any__.html',1,'anyxx::any_&lt; Proxy, Trait, Args &gt;'],['../classanyxx_1_1any__.html#a01bfcd138d15fbb63e74ca5f008b4ec5',1,'anyxx::any_::any_(std::in_place_t, V &amp;&amp;v)'],['../classanyxx_1_1any__.html#a5e326792951e4e5aae27a344dab5db0e',1,'anyxx::any_::any_(std::in_place_type_t&lt; T &gt;, TArgs &amp;&amp;... args)']]],
   ['any_5f_3c_20anyxx_3a_3acref_2c_20trait_2c_20args_2e_2e_2e_20_3e_18',['any_&lt; anyxx::cref, Trait, Args... &gt;',['../classanyxx_1_1any__.html',1,'anyxx']]],
   ['any_5f_3c_20anyxx_3a_3amutref_2c_20trait_2c_20args_2e_2e_2e_20_3e_19',['any_&lt; anyxx::mutref, Trait, Args... &gt;',['../classanyxx_1_1any__.html',1,'anyxx']]],
@@ -46,5 +46,5 @@ var searchData=
   ['any_5fv_5ftable_5fdata_43',['ANY_V_TABLE_DATA',['../group__trait__macros.html#gac0a03326e8e38ea3ee7d42b80552e634',1,'preprocessor_meta_class.hpp']]],
   ['anyxx_2ehpp_44',['anyxx.hpp',['../anyxx_8hpp.html',1,'']]],
   ['at_20meeting_20c_202026_3a_20static_20and_20dynamic_20polymorphism_20in_20c_2023_20and_20beyond_45',['Talk at Meeting C++ 2026: Static and Dynamic Polymorphism in C++23 and beyond',['../talk_meeting_cpp26.html',1,'']]],
-  ['available_20on_20vcpkg_3a_46',['Available on vcpkg:',['../index.html#autotoc_md14',1,'']]]
+  ['available_20on_20vcpkg_3a_46',['Available on vcpkg:',['../index.html#autotoc_md16',1,'']]]
 ];

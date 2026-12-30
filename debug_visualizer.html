@@ -125,6 +125,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('debug_visualiz
 <dl class="section warning"><dt>Warning</dt><dd>The visualizer does not work with concrete types declared in anonymous namespaces. Use a named namespace for types that you want to inspect.</dd></dl>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 Build and install</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Build from source</h3>
 <ol type="1">
 <li>Open <span class="tt">tools/visualstudio/AnyxxDebugVisualizer/AnyxxDebugVisualizer.sln</span>.</li>
 <li>Build the solution in Debug or Release mode.</li>
@@ -135,7 +137,20 @@ Build and install</h2>
 </li>
 <li>Restart Visual Studio after installing or updating the extension.</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Install from GitHub Release</h3>
+<ol type="1">
+<li>Download <span class="tt">AnyxxDebugVisualizer.vsix</span> from the release assets.</li>
+<li>(Optional) Verify <span class="tt">SHA256SUMS.txt</span>:<ul>
+<li>PowerShell: <span class="tt">Get-FileHash .\AnyxxDebugVisualizer.vsix -Algorithm SHA256</span></li>
+<li>Compare the printed hash with the entry in <span class="tt">SHA256SUMS.txt</span>.</li>
+</ul>
+</li>
+<li>Close all Visual Studio instances.</li>
+<li>Double-click <span class="tt">AnyxxDebugVisualizer.vsix</span> and complete the VSIX installer.</li>
+<li>Reopen Visual Studio.</li>
+</ol>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Usage</h2>
 <ul>
 <li>Start debugging and inspect an <span class="tt"><a class="el" href="classanyxx_1_1any__.html" title="The jacket to control dispatch for external polymorphism.">anyxx::any_</a></span> or <span class="tt">anyxx::any</span> value.</li>
@@ -144,7 +159,7 @@ Usage</h2>
 <li>Expand <span class="tt">proxy unerased</span> to inspect the concrete object fields.</li>
 <li>The debugger also retains the native raw view. <img src="https://raw.githubusercontent.com/bitfactory-software/anyxx/master/docs/Any%2B%2BDebugVisualizer.jpg" alt="Any++ Debug Visualizer in VS watch window" class="inline"/></li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Requirements</h2>
 <p>Runtime type display requires the selected trait to provide type information in its v-table, for example a typed trait based on <span class="tt">ANY_CLASS_TYPE_INFO</span>.</p>
 <p>The package contains:</p>
@@ -154,7 +169,7 @@ Requirements</h2>
 <li>The <span class="tt">AnyxxDebugVisualizer</span> DLL and debugging symbols</li>
 </ul>
 <p>The extension reads the MSVC-decorated RTTI name from the v-table's <span class="tt">type_info_</span>, undecorates it with <span class="tt">dbghelp.dll</span>, and asks the C++ expression evaluator to display the erased payload cast to that concrete type.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Troubleshooting</h2>
 <ul>
 <li>If Visual Studio does not show the expected extension instance while installing, rebuild the package and check the manifest's supported Visual Studio target range.</li>
