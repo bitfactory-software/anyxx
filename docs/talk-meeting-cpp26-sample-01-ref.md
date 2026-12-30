@@ -2,9 +2,9 @@
 
 @tabs
 @tab{C++23}
-\snippet{talk_23__godbolt} talk_23_1_cref.cpp slide
+\snippet{ce_client_state:talk_23__godbolt} talk_23_1_cref.cpp slide
 @tab{C++26}
-\snippet{talk_26__godbolt} talk_26_1_cref.cpp slide
+\snippet{ce_client_state:talk_26__godbolt} talk_26_1_cref.cpp slide
 @endtab
 @endtabs
 

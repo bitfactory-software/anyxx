@@ -26,9 +26,7 @@
 [![CI](https://github.com/bitfactory-software/anyxx/actions/workflows/ci.yml/badge.svg)](https://github.com/bitfactory-software/anyxx/actions/workflows/ci.yml)
 [![Static Badge](https://img.shields.io/badge/docs-Any%2B%2B-blue)](https://www.alexweb.io/anyxx/)
 
-<img width="600" alt="Any++" src="https://raw.githubusercontent.com/bitfactory-software/anyxx/master/docs/any%2B%2Bimg.jpg" />Get-FileHash .\AnyxxDebugVisualizer.vsix -Algorithm SHA256 |
-ForEach-Object { "$($_.Hash) *$($_.Path | Split-Path -Leaf)" } |
-Set-Content .\SHA256SUMS.txt
+<img width="600" alt="Any++" src="https://raw.githubusercontent.com/bitfactory-software/anyxx/master/docs/any%2B%2Bimg.jpg" />
 
 **Any++** enhances the well-known *boost::any* and *std::any* with:
 
@@ -59,9 +57,9 @@ The combination of static and dynamic dispatch enables
 ### Showcase 1: Trait Map
 @tabs
 @tab{C++23}
-  \snippet{talk_23__godbolt} Showcase_v23__1.cpp slide
+  \snippet{ce_client_state:talk_23__godbolt} Showcase_v23__1.cpp slide
 @tab{C++26}
-  \snippet{talk_26__godbolt} Showcase_v26__1.cpp slide
+  \snippet{ce_client_state:talk_26__godbolt} Showcase_v26__1.cpp slide
 @endtab
 @endtabs
 
@@ -76,9 +74,9 @@ It shows how to create and use a heterogeneous collection of unrelated objects (
 ### Showcase 2: Trait Map
 @tabs
 @tab{C++23}
-  \snippet{talk_23__godbolt} Showcase_v23__2.cpp slide
+  \snippet{ce_client_state:talk_23__godbolt} Showcase_v23__2.cpp slide
 @tab{C++26}
-  \snippet{talk_26__godbolt} Showcase_v26__2.cpp slide
+  \snippet{ce_client_state:talk_26__godbolt} Showcase_v26__2.cpp slide
 @endtab
 @endtabs
 
@@ -88,9 +86,9 @@ to provide custom behavior for unrelated types using traits.
 ### Showcase 3: Type Erased Binary Operator
 @tabs
 @tab{C++23}
-  \snippet{talk_23__godbolt} Showcase_v23__3.cpp slide
+  \snippet{ce_client_state:talk_23__godbolt} Showcase_v23__3.cpp slide
 @tab{C++26}
-  \snippet{talk_26__godbolt} Showcase_v26__3.cpp slide
+  \snippet{ce_client_state:talk_26__godbolt} Showcase_v26__3.cpp slide
 @endtab
 @endtabs
 
@@ -109,9 +107,9 @@ That trick initializes a static variable with automatic name at each usage site 
 ### Showcase 4: No Visitor!
 @tabs
 @tab{C++23}
-  \snippet{talk_23__godbolt} Showcase_v23__4.cpp slide
+  \snippet{ce_client_state:talk_23__godbolt} Showcase_v23__4.cpp slide
 @tab{C++26}
-  \snippet{talk_26__godbolt} Showcase_v26__4.cpp slide
+  \snippet{ce_client_state:talk_26__godbolt} Showcase_v26__4.cpp slide
 @endtab
 @endtabs
 
@@ -126,9 +124,9 @@ This is the so-called "Open Visitor Pattern" implemented via open dispatch O(1) 
 ### Showcase 5: Crosscast + Factory
 @tabs
 @tab{C++23}
-  \snippet{talk_23__godbolt} Showcase_v23__5.cpp slide
+  \snippet{ce_client_state:talk_23__godbolt} Showcase_v23__5.cpp slide
 @tab{C++26}
-  \snippet{talk_26__godbolt} Showcase_v26__5.cpp slide
+  \snippet{ce_client_state:talk_26__godbolt} Showcase_v26__5.cpp slide
 @endtab
 @endtabs
 
@@ -143,9 +141,9 @@ Showcase 5 demonstrates how to use `Any++` to combine cross-casting and factory 
 ### Showcase 6: std::variant
 @tabs
 @tab{C++23}
-  \snippet{talk_23__godbolt} Showcase_v23__6.cpp slide
+  \snippet{ce_client_state:talk_23__godbolt} Showcase_v23__6.cpp slide
 @tab{C++26}
-  \snippet{talk_26__godbolt} Showcase_v26__6.cpp slide
+  \snippet{ce_client_state:talk_26__godbolt} Showcase_v26__6.cpp slide
 @endtab
 @endtabs
 
@@ -162,9 +160,9 @@ Because the set of types is fixed, this approach can offer better performance th
 ### Showcase 7: vany
 @tabs
 @tab{C++23}
-  \snippet{talk_23__godbolt} Showcase_v23__7.cpp slide
+  \snippet{ce_client_state:talk_23__godbolt} Showcase_v23__7.cpp slide
 @tab{C++26}
-  \snippet{talk_26__godbolt} Showcase_v26__7.cpp slide
+  \snippet{ce_client_state:talk_26__godbolt} Showcase_v26__7.cpp slide
 @endtab
 @endtabs
 

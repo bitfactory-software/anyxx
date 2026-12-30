@@ -2,8 +2,8 @@
 
 @tabs
 @tab{C++23}
-\snippet{talk_23__godbolt} talk_23_9_no_visitors_open_dispatch.cpp slide2
+\snippet{ce_client_state:talk_23__godbolt} talk_23_9_no_visitors_open_dispatch.cpp slide2
 @tab{C++26}
-\snippet{talk_26__godbolt} talk_26_9_no_visitors_open_dispatch.cpp slide2
+\snippet{ce_client_state:talk_26__godbolt} talk_26_9_no_visitors_open_dispatch.cpp slide2
 @endtab
 @endtabs

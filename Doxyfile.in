@@ -1,3 +1,4 @@
+COMPILER_EXPLORER = YES
 FILE_PATTERNS = *.hpp *.md
 
 EXTRACT_ALL = NO
@@ -12,9 +13,10 @@ GENERATE_LATEX = NO
 WARN_IF_UNDOCUMENTED = NO
 OUTPUT_DIRECTORY = ./doxygen/
 INPUT = bit_factory/ docs/
-RECURSIVE = YES
 EXAMPLE_PATH = examples/
+COMPILER_EXPLORER_PATH = ./docs/
 EXCLUDE = ./docs/doxygen-awesome/
+RECURSIVE = YES
 	
 HTML_EXTRA_STYLESHEET  = ./docs/doxygen-awesome/doxygen-awesome.css ./docs/custom.css
 HTML_EXTRA_FILES       = ./docs/doxygen-awesome/doxygen-awesome-tabs.js
