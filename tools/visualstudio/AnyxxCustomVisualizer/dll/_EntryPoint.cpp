@@ -162,10 +162,26 @@ bool UndecorateRttiTypeName(const std::string& rawName,
   return !typeName.empty();
 }
 
+DkmRootVisualizedExpression* GetRootVisualizedExpression(
+	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression) {
+  auto* pRoot = DkmRootVisualizedExpression::TryCast(pVisualizedExpression);
+  if (pRoot != nullptr) return pRoot;
+
+  auto* pChild = DkmChildVisualizedExpression::TryCast(pVisualizedExpression);
+  while (pChild != nullptr) {
+	DkmVisualizedExpression* pParent = pChild->Parent();
+	pRoot = DkmRootVisualizedExpression::TryCast(pParent);
+	if (pRoot != nullptr) return pRoot;
+	pChild = DkmChildVisualizedExpression::TryCast(pParent);
+  }
+
+  return nullptr;
+}
+
 HRESULT EvaluateCastedObject(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_Deref_out_opt_ Evaluation::DkmEvaluationResult** ppResultObject) {
-  auto* pRoot = DkmRootVisualizedExpression::TryCast(pVisualizedExpression);
+  auto* pRoot = GetRootVisualizedExpression(pVisualizedExpression);
   if (pRoot == nullptr) return E_NOTIMPL;
 
   CString rootFullName;
@@ -187,7 +203,7 @@ HRESULT EvaluateCastedObject(
 
   DkmProcess* pProcess = pVisualizedExpression->RuntimeInstance()->Process();
   CComPtr<DkmPointerValueHome> pValueHome;
-  pValueHome = DkmPointerValueHome::TryCast(pVisualizedExpression->ValueHome());
+  pValueHome = DkmPointerValueHome::TryCast(pRoot->ValueHome());
   if (pValueHome == nullptr) return E_NOTIMPL;
 
   const UINT64 objectAddress = pValueHome->Address();
@@ -198,7 +214,7 @@ HRESULT EvaluateCastedObject(
   const bool is64Bit =
 	  (pProcess->SystemInformation()->Flags() &
 	   DefaultPort::DkmSystemInformationFlags::Is64Bit) != 0;
-  const UINT64 pointerSize = is64Bit ? 8 : 4;
+  const UINT32 pointerSize = is64Bit ? 8u : 4u;
 
   UINT64 vTableAddress = 0;
   HRESULT hr = pProcess->ReadMemory(
@@ -211,11 +227,11 @@ HRESULT EvaluateCastedObject(
   if (FAILED(hr) || vTableAddress == 0) return E_NOTIMPL;
 
   UINT64 typeInfoAddress = 0;
-  constexpr UINT64 vTableScanSize = 1024;
-  for (UINT64 offset = 0; offset < vTableScanSize; offset += pointerSize) {
+  constexpr UINT32 vTableScanSize = 1024u;
+  for (UINT32 offset = 0; offset < vTableScanSize; offset += pointerSize) {
 	UINT64 candidateAddress = 0;
 	hr = pProcess->ReadMemory(
-		vTableAddress + offset, DkmReadMemoryFlags::None,
+		vTableAddress + static_cast<UINT64>(offset), DkmReadMemoryFlags::None,
 		&candidateAddress, pointerSize, nullptr);
 	if (FAILED(hr) || candidateAddress == 0) continue;
 
@@ -287,29 +303,240 @@ HRESULT EvaluateCastedObject(
   return E_NOTIMPL;
 }
 
+HRESULT EvaluateRawObject(
+	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
+	_Deref_out_opt_ Evaluation::DkmEvaluationResult** ppResultObject) {
+  auto* pRoot = GetRootVisualizedExpression(pVisualizedExpression);
+  if (pRoot == nullptr || pRoot->FullName() == nullptr ||
+	  pRoot->FullName()->Value() == nullptr) {
+	return E_NOTIMPL;
+  }
+
+  CString expression;
+  expression.Format(L"(%s)", pRoot->FullName()->Value());
+  return EvaluateAsExpression(pVisualizedExpression, expression, ppResultObject);
+}
+
+HRESULT CreateSuccessResultWithDisplay(
+	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
+	_In_ Evaluation::DkmSuccessEvaluationResult* pSource,
+	_In_opt_z_ const wchar_t* pName,
+	_In_opt_z_ const wchar_t* pValue,
+	_Deref_out_ Evaluation::DkmSuccessEvaluationResult** ppResultObject) {
+  CComPtr<DkmString> pDisplayName;
+  HRESULT hr = DkmString::Create(
+	  DkmSourceString(pName != nullptr ? pName : pSource->Name()->Value()),
+	  &pDisplayName);
+  if (FAILED(hr)) return hr;
+
+  CComPtr<DkmString> pDisplayValue;
+  DkmString* pDisplayValueRaw = pSource->Value();
+  if (pValue != nullptr) {
+	hr = DkmString::Create(DkmSourceString(pValue), &pDisplayValue);
+	if (FAILED(hr)) return hr;
+	pDisplayValueRaw = pDisplayValue;
+  }
+
+  return DkmSuccessEvaluationResult::Create(
+	  pVisualizedExpression->InspectionContext(),
+	  pVisualizedExpression->StackFrame(), pDisplayName, pSource->FullName(),
+	  pSource->Flags(), pDisplayValueRaw, pSource->EditableValue(),
+	  pSource->Type(), pSource->Category(), pSource->Access(),
+	  pSource->StorageType(), pSource->TypeModifierFlags(), pSource->Address(),
+	  pSource->CustomUIVisualizers(), pSource->ExternalModules(),
+	  DkmDataItem::Null(), ppResultObject);
+}
+
+CString GetShortTypeName(DkmString* pType) {
+  if (pType == nullptr || pType->Value() == nullptr) return L"Object";
+
+  CString typeName(pType->Value());
+  int namespaceSeparator = typeName.ReverseFind(L':');
+  if (namespaceSeparator >= 0) typeName = typeName.Mid(namespaceSeparator + 1);
+
+  typeName.Trim();
+  static const wchar_t* qualifiers[] = {
+      L"const ", L"volatile ", L"class ", L"struct ", L"enum ", L"union "};
+  bool removedQualifier;
+  do {
+    removedQualifier = false;
+    for (const wchar_t* qualifier : qualifiers) {
+      size_t qualifierLength = wcslen(qualifier);
+      if (typeName.Left(static_cast<int>(qualifierLength)) == qualifier) {
+        typeName = typeName.Mid(static_cast<int>(qualifierLength));
+        removedQualifier = true;
+        break;
+      }
+    }
+  } while (removedQualifier);
+
+  int trailingSpace = typeName.FindOneOf(L" <*");
+  if (trailingSpace >= 0) typeName = typeName.Left(trailingSpace);
+  return typeName;
+}
+
+HRESULT CreateSyntheticChild(
+	_In_ Evaluation::DkmVisualizedExpression* pParent,
+	_In_ UINT32 index,
+	_Deref_out_ Evaluation::DkmChildVisualizedExpression** ppChild) {
+  CComPtr<DkmEvaluationResult> pBackingResult;
+  HRESULT hr = EvaluateCastedObject(pParent, &pBackingResult);
+  if (FAILED(hr)) return hr;
+
+  CComPtr<DkmSuccessEvaluationResult> pSuccess =
+	  DkmSuccessEvaluationResult::TryCast(pBackingResult);
+  if (pSuccess == nullptr) return E_NOTIMPL;
+
+  CComPtr<DkmSuccessEvaluationResult> pDisplayResult;
+  hr = CreateSuccessResultWithDisplay(
+	  pParent, pSuccess, L"proxy(unerased)", nullptr, &pDisplayResult);
+  if (FAILED(hr)) return hr;
+
+  return DkmChildVisualizedExpression::Create(
+	  pParent->InspectionContext(), pParent->VisualizerId(), pParent->SourceId(),
+	  pParent->StackFrame(), nullptr, pDisplayResult, pParent, index,
+	  DkmDataItem::Null(), ppChild);
+}
+
+HRESULT CreateSyntheticChildren(
+	_In_ Evaluation::DkmVisualizedExpression* pParent,
+	_In_ UINT32 startIndex,
+	_In_ UINT32 count,
+	_Out_ DkmArray<Evaluation::DkmChildVisualizedExpression*>* pItems) {
+  constexpr UINT32 totalCount = 1;
+  if (startIndex >= totalCount || count == 0) {
+	pItems->Length = 0;
+	pItems->Members = nullptr;
+	return S_OK;
+  }
+
+  UINT32 returnedCount = totalCount - startIndex;
+  if (returnedCount > count) returnedCount = count;
+
+  HRESULT hr = DkmAllocArray(returnedCount, pItems);
+  if (FAILED(hr)) return hr;
+
+  for (UINT32 offset = 0; offset < returnedCount; ++offset) {
+	hr = CreateSyntheticChild(
+		pParent, startIndex + offset, &pItems->Members[offset]);
+	if (FAILED(hr)) {
+	  DkmFreeArray(*pItems);
+	  pItems->Length = 0;
+	  pItems->Members = nullptr;
+	  return hr;
+	}
+  }
+
+  return S_OK;
+}
+
+HRESULT CreateWrappedChildren(
+	_In_ Evaluation::DkmVisualizedExpression* pParent,
+	_In_ const DkmArray<Evaluation::DkmEvaluationResult*>& results,
+	_In_ UINT32 startIndex,
+	_Out_ DkmArray<Evaluation::DkmChildVisualizedExpression*>* pItems) {
+  HRESULT hr = DkmAllocArray(results.Length, pItems);
+  if (FAILED(hr)) return hr;
+
+  for (UINT32 offset = 0; offset < results.Length; ++offset) {
+	hr = DkmChildVisualizedExpression::Create(
+		pParent->InspectionContext(), pParent->VisualizerId(),
+		pParent->SourceId(), pParent->StackFrame(), nullptr,
+		results.Members[offset], pParent, startIndex + offset,
+		DkmDataItem::Null(), &pItems->Members[offset]);
+	if (FAILED(hr)) {
+	  DkmFreeArray(*pItems);
+	  pItems->Length = 0;
+	  pItems->Members = nullptr;
+	  return hr;
+	}
+  }
+
+  return S_OK;
+}
+
+bool IsSyntheticChild(
+	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression) {
+  auto* pChild = DkmChildVisualizedExpression::TryCast(pVisualizedExpression);
+  return pChild != nullptr &&
+	 DkmRootVisualizedExpression::TryCast(pChild->Parent()) != nullptr;
+}
+
 }  // namespace
 
 HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::EvaluateVisualizedExpression(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_Deref_out_opt_ Evaluation::DkmEvaluationResult** ppResultObject) {
-  return EvaluateCastedObject(pVisualizedExpression, ppResultObject);
+  auto* pChild = DkmChildVisualizedExpression::TryCast(pVisualizedExpression);
+  if (pChild != nullptr) {
+	return pChild->EvaluationResult()->QueryInterface(
+		__uuidof(DkmEvaluationResult),
+		reinterpret_cast<void**>(ppResultObject));
+  }
+
+  CComPtr<DkmEvaluationResult> pRawResult;
+  HRESULT hr = EvaluateRawObject(pVisualizedExpression, &pRawResult);
+  if (FAILED(hr)) return hr;
+
+  CComPtr<DkmSuccessEvaluationResult> pRawSuccess =
+	  DkmSuccessEvaluationResult::TryCast(pRawResult);
+  if (pRawSuccess == nullptr) return pRawResult.CopyTo(ppResultObject);
+
+  CComPtr<DkmEvaluationResult> pCastedResult;
+  hr = EvaluateCastedObject(pVisualizedExpression, &pCastedResult);
+  if (FAILED(hr)) return pRawResult.CopyTo(ppResultObject);
+
+  CComPtr<DkmSuccessEvaluationResult> pCastedSuccess =
+	  DkmSuccessEvaluationResult::TryCast(pCastedResult);
+  if (pCastedSuccess == nullptr) return pRawResult.CopyTo(ppResultObject);
+
+  CString summaryValue;
+  summaryValue.Format(L"anyxx::any{%s%s}",
+					  GetShortTypeName(pCastedSuccess->Type()).GetString(),
+					  pCastedSuccess->Value() != nullptr
+						  ? pCastedSuccess->Value()->Value()
+						  : L"{}");
+
+  CComPtr<DkmSuccessEvaluationResult> pSummary;
+  hr = CreateSuccessResultWithDisplay(
+	  pVisualizedExpression, pRawSuccess, pRawSuccess->Name()->Value(),
+	  summaryValue, &pSummary);
+  if (FAILED(hr)) return hr;
+
+  return pSummary->QueryInterface(
+	  __uuidof(DkmEvaluationResult),
+	  reinterpret_cast<void**>(ppResultObject));
 }
 
 HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::UseDefaultEvaluationBehavior(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_Out_ bool* pUseDefaultEvaluationBehavior,
 	_Deref_out_opt_ Evaluation::DkmEvaluationResult** ppDefaultEvaluationResult) {
-  HRESULT hr = EvaluateCastedObject(pVisualizedExpression,
-						 ppDefaultEvaluationResult);
-  if (SUCCEEDED(hr)) {
-	*pUseDefaultEvaluationBehavior = false;
-	return S_OK;
-  }
-
   if (ppDefaultEvaluationResult != nullptr) {
 	*ppDefaultEvaluationResult = nullptr;
   }
-  *pUseDefaultEvaluationBehavior = true;
+
+  auto* pChild = DkmChildVisualizedExpression::TryCast(pVisualizedExpression);
+  if (pChild != nullptr && !IsSyntheticChild(pVisualizedExpression)) {
+	*pUseDefaultEvaluationBehavior = true;
+	if (ppDefaultEvaluationResult != nullptr) {
+	  return pChild->EvaluationResult()->QueryInterface(
+		  __uuidof(DkmEvaluationResult),
+		  reinterpret_cast<void**>(ppDefaultEvaluationResult));
+	}
+	return S_OK;
+  }
+
+  CComPtr<DkmEvaluationResult> pCastedResult;
+  if (FAILED(EvaluateCastedObject(pVisualizedExpression, &pCastedResult))) {
+	*pUseDefaultEvaluationBehavior = true;
+	if (ppDefaultEvaluationResult != nullptr) {
+	  return EvaluateRawObject(pVisualizedExpression, ppDefaultEvaluationResult);
+	}
+	return S_OK;
+  }
+
+  *pUseDefaultEvaluationBehavior = false;
   return S_OK;
 }
 
@@ -319,7 +546,41 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetChildren(
 	_In_ Evaluation::DkmInspectionContext* pInspectionContext,
 	_Out_ DkmArray<Evaluation::DkmChildVisualizedExpression*>* pInitialChildren,
 	_Deref_out_ Evaluation::DkmEvaluationResultEnumContext** ppEnumContext) {
-  return E_NOTIMPL;
+  pInitialChildren->Length = 0;
+  pInitialChildren->Members = nullptr;
+
+  if (DkmRootVisualizedExpression::TryCast(pVisualizedExpression) != nullptr) {
+	HRESULT hr = CreateSyntheticChildren(
+		pVisualizedExpression, 0, InitialRequestSize, pInitialChildren);
+	if (FAILED(hr)) return hr;
+
+	return DkmEvaluationResultEnumContext::Create(
+		1, pVisualizedExpression->StackFrame(), pInspectionContext,
+		DkmDataItem::Null(), ppEnumContext);
+  }
+
+  if (!IsSyntheticChild(pVisualizedExpression)) return E_NOTIMPL;
+
+  auto* pChild = DkmChildVisualizedExpression::TryCast(pVisualizedExpression);
+  CComPtr<DkmEvaluationResult> pBackingResult;
+  HRESULT hr = pChild->Index() == 0
+	  ? EvaluateCastedObject(pVisualizedExpression, &pBackingResult)
+	  : EvaluateRawObject(pVisualizedExpression, &pBackingResult);
+  if (FAILED(hr)) return hr;
+
+  CAutoDkmArray<DkmEvaluationResult*> backingChildren;
+  CComPtr<DkmEvaluationResultEnumContext> pBackingEnumContext;
+  hr = pVisualizedExpression->GetChildrenCallback(
+	  pBackingResult, InitialRequestSize, pInspectionContext,
+	  &backingChildren, &pBackingEnumContext);
+  if (FAILED(hr)) return hr;
+
+  hr = CreateWrappedChildren(
+	  pVisualizedExpression, backingChildren, 0, pInitialChildren);
+  if (FAILED(hr)) return hr;
+
+  *ppEnumContext = pBackingEnumContext.Detach();
+  return S_OK;
 }
 
 HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetItems(
@@ -328,7 +589,20 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetItems(
 	_In_ UINT32 StartIndex,
 	_In_ UINT32 Count,
 	_Out_ DkmArray<Evaluation::DkmChildVisualizedExpression*>* pItems) {
-  return E_NOTIMPL;
+  if (DkmRootVisualizedExpression::TryCast(pVisualizedExpression) != nullptr) {
+	return CreateSyntheticChildren(
+		pVisualizedExpression, StartIndex, Count, pItems);
+  }
+
+  if (!IsSyntheticChild(pVisualizedExpression)) return E_NOTIMPL;
+
+  CAutoDkmArray<DkmEvaluationResult*> backingItems;
+  HRESULT hr = pVisualizedExpression->GetItemsCallback(
+	  pEnumContext, StartIndex, Count, &backingItems);
+  if (FAILED(hr)) return hr;
+
+  return CreateWrappedChildren(
+	  pVisualizedExpression, backingItems, StartIndex, pItems);
 }
 
 HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::SetValueAsString(
@@ -336,11 +610,37 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::SetValueAsString(
 	_In_ DkmString* pValue,
 	_In_ UINT32 Timeout,
 	_Deref_out_opt_ DkmString** ppErrorText) {
-  return E_NOTIMPL;
+  auto* pChild = DkmChildVisualizedExpression::TryCast(pVisualizedExpression);
+  CComPtr<DkmEvaluationResult> pDefaultResult;
+  HRESULT hr = S_OK;
+  if (pChild != nullptr && !IsSyntheticChild(pVisualizedExpression)) {
+	pDefaultResult = pChild->EvaluationResult();
+  } else if (pChild != nullptr && pChild->Index() == 0) {
+	hr = EvaluateCastedObject(pVisualizedExpression, &pDefaultResult);
+  } else {
+	hr = EvaluateRawObject(pVisualizedExpression, &pDefaultResult);
+  }
+  if (FAILED(hr)) return hr;
+
+  return pVisualizedExpression->SetValueAsStringCallback(
+	  pDefaultResult, pValue, Timeout, ppErrorText);
 }
 
 HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetUnderlyingString(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_Deref_out_opt_ DkmString** ppStringValue) {
-  return E_NOTIMPL;
+  auto* pChild = DkmChildVisualizedExpression::TryCast(pVisualizedExpression);
+  CComPtr<DkmEvaluationResult> pDefaultResult;
+  HRESULT hr = S_OK;
+  if (pChild != nullptr && !IsSyntheticChild(pVisualizedExpression)) {
+	pDefaultResult = pChild->EvaluationResult();
+  } else if (pChild != nullptr && pChild->Index() == 0) {
+	hr = EvaluateCastedObject(pVisualizedExpression, &pDefaultResult);
+  } else {
+	hr = EvaluateRawObject(pVisualizedExpression, &pDefaultResult);
+  }
+  if (FAILED(hr)) return hr;
+
+  return pVisualizedExpression->GetUnderlyingStringCallback(
+	  pDefaultResult, ppStringValue);
 }

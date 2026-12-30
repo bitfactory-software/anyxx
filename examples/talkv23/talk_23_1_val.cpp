@@ -60,6 +60,7 @@ any<Shape> inflate_shape(any<Shape> const& s, double factor) {
 }
 
 TEST_CASE("talk_23_1 external dynamic memory val 2") {
+  Circle c{5.0};
   any<Shape> origin{std::in_place_type<Circle>, 5.0};
   auto modified = inflate_shape(origin, 2.0);
   CHECK(modified.area() == M_PI * 10.0 * 10.0);

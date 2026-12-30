@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="B58B77AB-C7F0-4A50-A65E-5E50D4A8A0CA" Version="2.4" Language="en-US" Publisher="Bit Factory Software GmbH" />
+    <Identity Id="B58B77AB-C7F0-4A50-A65E-5E50D4A8A0CA" Version="2.5" Language="en-US" Publisher="Bit Factory Software GmbH" />
     <DisplayName>Anyxx Custom Visualizer (C++)</DisplayName>
     <Description xml:space="preserve">Custom debugger visualizer for anyxx::any_ and anyxx::any</Description>
   </Metadata>
