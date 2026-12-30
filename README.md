@@ -54,24 +54,29 @@ The combination of static and dynamic dispatch enables
 
 are available at [https://www.alexweb.io/anyxx/](https://www.alexweb.io/anyxx/)
 
-## Visual Studio debugger visualization (Natvis)
+## Visual Studio debugger visualization
 
-This repository includes `anyxx.natvis` to show the erased runtime type for `anyxx::any_` and `anyxx::any` in the MSVC debugger.
+Use the **Anyxx Debug Visualizer** VSIX to inspect `anyxx::any_` and `anyxx::any` values in Visual Studio.
+
+### Build and install
+- Open `tools/visualstudio/AnyxxDebugVisualizer/AnyxxDebugVisualizer.sln`.
+- Build the solution in Debug or Release mode.
+- Install the generated VSIX:
+  - Debug: `tools/visualstudio/AnyxxDebugVisualizer/vsix/bin/Debug/AnyxxDebugVisualizer.vsix`
+  - Release: `tools/visualstudio/AnyxxDebugVisualizer/vsix/bin/Release/AnyxxDebugVisualizer.vsix`
+- Restart Visual Studio after installing or updating the extension.
 
 ### Usage
-- If you open this repository as a CMake project in Visual Studio, keep `anyxx.natvis` in the workspace root (next to `CMakeLists.txt`).
 - Start debugging and inspect an `anyxx::any_` or `anyxx::any` value.
-- The debugger shows runtime type information from `v_table->type_info_` (without calling methods in Natvis).
-- If Natvis is not picked up automatically, copy `anyxx.natvis` to your Visual Studio visualizers folder (for example `%USERPROFILE%\Documents\Visual Studio 2026\Visualizers`).
+- The root row shows the Anyxx type with the unerased concrete type.
+- Expand `proxy ptr` to inspect the payload pointer.
+- Expand `proxy unerased` to inspect the concrete object fields.
+- The debugger also retains the native raw view.
 
-### Note
-- Runtime type display is available when the selected trait provides type information in its v-table (for example typed traits based on `ANY_CLASS_TYPE_INFO`).
-- For debugger extensions, `anyxx::debug::inspect_any(...)` (header `bit_factory/anyxx/any_debug_view.hpp`) exposes a stable debug view with type-info pointer, payload pointer, and v-table pointer.
-
-### Concord custom visualizer scaffold
-- A first custom visualizer scaffold is available in `tools/visualstudio/AnyxxCustomVisualizer`.
-- It includes a debugger engine extension (IDkmCustomVisualizer), Natvis registration and VSIX packaging.
-- Build output VSIX: `tools/visualstudio/AnyxxCustomVisualizer/vsix/bin/Release/AnyxxCustomVisualizer.vsix`.
+### Visualizer package
+- The visualizer includes a debugger engine extension (`IDkmCustomVisualizer`) and a package-provided Natvis registration.
+- Runtime type display requires the selected trait to provide type information in its v-table (for example typed traits based on `ANY_CLASS_TYPE_INFO`).
+- `anyxx::debug::inspect_any(...)` (header `bit_factory/anyxx/any_debug_view.hpp`) also exposes a stable debug view with type-info pointer, payload pointer, and v-table pointer.
 - Install by double-clicking the `.vsix`, then in VSIX Installer choose your Visual Studio 2026 instance if prompted and complete the install.
 - If no VS instance is shown in VSIX Installer, the package target range/ID does not match your installation; rebuild with updated manifest and retry.
 - The extension reads the MSVC decorated RTTI name from the v-table's `type_info_`, undecorates it with `dbghelp.dll`, and asks the C++ expression evaluator to display the erased payload cast to that concrete type.

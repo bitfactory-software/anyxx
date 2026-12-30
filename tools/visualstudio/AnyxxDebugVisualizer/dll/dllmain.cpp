@@ -2,7 +2,7 @@
 #include "resource.h"
 #include "dllmain.h"
 
-CAnyxxCustomVisualizerModule _AtlModule;
+CAnyxxDebugVisualizerModule _AtlModule;
 
 extern "C" BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason,
 								LPVOID lpReserved) {

@@ -13,13 +13,13 @@ namespace {
 #ifdef _DEBUG
 void TraceVisualizerValue(const wchar_t* label, const wchar_t* value) {
   CString message;
-  message.Format(L"AnyxxCustomVisualizer: %ls: %ls\r\n", label, value);
+  message.Format(L"AnyxxDebugVisualizer: %ls: %ls\r\n", label, value);
   OutputDebugStringW(message);
 }
 
 void TraceVisualizerNumber(const wchar_t* label, unsigned long long value) {
   CString message;
-  message.Format(L"AnyxxCustomVisualizer: %ls: 0x%016llx\r\n", label, value);
+  message.Format(L"AnyxxDebugVisualizer: %ls: 0x%016llx\r\n", label, value);
   OutputDebugStringW(message);
 }
 #endif
@@ -513,7 +513,7 @@ bool IsSyntheticChild(
 
 }  // namespace
 
-HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::EvaluateVisualizedExpression(
+HRESULT STDMETHODCALLTYPE CAnyxxDebugVisualizerService::EvaluateVisualizedExpression(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_Deref_out_opt_ Evaluation::DkmEvaluationResult** ppResultObject) {
   auto* pChild = DkmChildVisualizedExpression::TryCast(pVisualizedExpression);
@@ -562,7 +562,7 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::EvaluateVisualizedExpre
 	  reinterpret_cast<void**>(ppResultObject));
 }
 
-HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::UseDefaultEvaluationBehavior(
+HRESULT STDMETHODCALLTYPE CAnyxxDebugVisualizerService::UseDefaultEvaluationBehavior(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_Out_ bool* pUseDefaultEvaluationBehavior,
 	_Deref_out_opt_ Evaluation::DkmEvaluationResult** ppDefaultEvaluationResult) {
@@ -602,7 +602,7 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::UseDefaultEvaluationBeh
   return S_OK;
 }
 
-HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetChildren(
+HRESULT STDMETHODCALLTYPE CAnyxxDebugVisualizerService::GetChildren(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_In_ UINT32 InitialRequestSize,
 	_In_ Evaluation::DkmInspectionContext* pInspectionContext,
@@ -645,7 +645,7 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetChildren(
   return S_OK;
 }
 
-HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetItems(
+HRESULT STDMETHODCALLTYPE CAnyxxDebugVisualizerService::GetItems(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_In_ Evaluation::DkmEvaluationResultEnumContext* pEnumContext,
 	_In_ UINT32 StartIndex,
@@ -667,7 +667,7 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetItems(
 	  pVisualizedExpression, backingItems, StartIndex, pItems);
 }
 
-HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::SetValueAsString(
+HRESULT STDMETHODCALLTYPE CAnyxxDebugVisualizerService::SetValueAsString(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_In_ DkmString* pValue,
 	_In_ UINT32 Timeout,
@@ -690,7 +690,7 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::SetValueAsString(
 	  pDefaultResult, pValue, Timeout, ppErrorText);
 }
 
-HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::GetUnderlyingString(
+HRESULT STDMETHODCALLTYPE CAnyxxDebugVisualizerService::GetUnderlyingString(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_Deref_out_opt_ DkmString** ppStringValue) {
   auto* pChild = DkmChildVisualizedExpression::TryCast(pVisualizedExpression);

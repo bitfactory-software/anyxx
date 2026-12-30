@@ -1,19 +1,19 @@
 #pragma once
 
-#include "AnyxxCustomVisualizer.Contract.h"
+#include "AnyxxDebugVisualizer.Contract.h"
 
-class ATL_NO_VTABLE CAnyxxCustomVisualizerService
-	: public CAnyxxCustomVisualizerServiceContract,
+class ATL_NO_VTABLE CAnyxxDebugVisualizerService
+	: public CAnyxxDebugVisualizerServiceContract,
 	  public CComObjectRootEx<CComMultiThreadModel>,
-	  public CComCoClass<CAnyxxCustomVisualizerService,
-						 &CAnyxxCustomVisualizerServiceContract::ClassId> {
+	  public CComCoClass<CAnyxxDebugVisualizerService,
+						 &CAnyxxDebugVisualizerServiceContract::ClassId> {
  protected:
-  CAnyxxCustomVisualizerService() {}
-  ~CAnyxxCustomVisualizerService() {}
+  CAnyxxDebugVisualizerService() {}
+  ~CAnyxxDebugVisualizerService() {}
 
  public:
   DECLARE_NO_REGISTRY();
-  DECLARE_NOT_AGGREGATABLE(CAnyxxCustomVisualizerService);
+  DECLARE_NOT_AGGREGATABLE(CAnyxxDebugVisualizerService);
 
  public:
   HRESULT STDMETHODCALLTYPE EvaluateVisualizedExpression(
@@ -46,5 +46,5 @@ class ATL_NO_VTABLE CAnyxxCustomVisualizerService
 	  _Deref_out_opt_ DkmString** ppStringValue);
 };
 
-OBJECT_ENTRY_AUTO(CAnyxxCustomVisualizerService::ClassId,
-				  CAnyxxCustomVisualizerService)
+OBJECT_ENTRY_AUTO(CAnyxxDebugVisualizerService::ClassId,
+				  CAnyxxDebugVisualizerService)

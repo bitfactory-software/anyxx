@@ -3,8 +3,8 @@
   <NativeComponent
 	ComponentId="{8154A868-53F9-4BEF-8DCE-30E812896A8E}"
 	ComponentLevel="9991500"
-	ModuleName="AnyxxCustomVisualizer.dll">
-	<Class Name="CAnyxxCustomVisualizerService" ClassId="{0A248F7D-9F17-4BE6-8240-48E0650F24D8}" WorkerProcessSupported="false">
+	ModuleName="AnyxxDebugVisualizer.dll">
+	<Class Name="CAnyxxDebugVisualizerService" ClassId="{0A248F7D-9F17-4BE6-8240-48E0650F24D8}" WorkerProcessSupported="false">
 	  <Implements>
 		<InterfaceGroup>
 		  <Filter>

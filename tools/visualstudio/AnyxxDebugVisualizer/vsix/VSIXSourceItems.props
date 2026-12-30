@@ -5,13 +5,13 @@
 	<DllSrcDir>..\dll\</DllSrcDir>
   </PropertyGroup>
   <ItemGroup>
-	<VSIXSourceItem Include="$(DllBinDir)x64\AnyxxCustomVisualizer.vsdconfig" />
-	<VSIXSourceItem Include="$(DllBinDir)x64\AnyxxCustomVisualizer.dll">
+	<VSIXSourceItem Include="$(DllBinDir)x64\AnyxxDebugVisualizer.vsdconfig" />
+	<VSIXSourceItem Include="$(DllBinDir)x64\AnyxxDebugVisualizer.dll">
 	  <VSIXSubPath>x64</VSIXSubPath>
 	</VSIXSourceItem>
-	<VSIXSourceItem Include="$(DllBinDir)x64\AnyxxCustomVisualizer.pdb">
+	<VSIXSourceItem Include="$(DllBinDir)x64\AnyxxDebugVisualizer.pdb">
 	  <VSIXSubPath>x64</VSIXSubPath>
 	</VSIXSourceItem>
-	<VSIXSourceItem Include="$(DllSrcDir)AnyxxCustomVisualizer.natvis" />
+	<VSIXSourceItem Include="$(DllSrcDir)AnyxxDebugVisualizer.natvis" />
   </ItemGroup>
 </Project>

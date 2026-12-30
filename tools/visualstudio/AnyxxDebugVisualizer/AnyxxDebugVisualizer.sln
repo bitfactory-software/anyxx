@@ -8,7 +8,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "vsix", "vsix\vsix.csproj", 
 		{1A8E9AC2-2D45-4F07-978F-03A85898C816} = {1A8E9AC2-2D45-4F07-978F-03A85898C816}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AnyxxCustomVisualizer", "dll\AnyxxCustomVisualizer.vcxproj", "{1A8E9AC2-2D45-4F07-978F-03A85898C816}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AnyxxDebugVisualizer", "dll\AnyxxDebugVisualizer.vcxproj", "{1A8E9AC2-2D45-4F07-978F-03A85898C816}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

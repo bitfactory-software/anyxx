@@ -30,12 +30,12 @@ BEGIN
 		BLOCK "040904e4"
 		BEGIN
 			VALUE "CompanyName", "Bit Factory Software GmbH"
-			VALUE "FileDescription", "Anyxx custom debugger visualizer"
+			VALUE "FileDescription", "Anyxx debugger visualizer"
 			VALUE "FileVersion", "1.2.0.1"
 			VALUE "LegalCopyright", "(c) Bit Factory Software GmbH"
-			VALUE "InternalName", "AnyxxCustomVisualizer.dll"
-			VALUE "OriginalFilename", "AnyxxCustomVisualizer.dll"
-			VALUE "ProductName", "AnyxxCustomVisualizer"
+			VALUE "InternalName", "AnyxxDebugVisualizer.dll"
+			VALUE "OriginalFilename", "AnyxxDebugVisualizer.dll"
+			VALUE "ProductName", "AnyxxDebugVisualizer"
 			VALUE "ProductVersion", "1.2.0.1"
 			VALUE "OLESelfRegister", ""
 		END
@@ -49,7 +49,7 @@ END
 
 STRINGTABLE
 BEGIN
-	IDS_PROJNAME "AnyxxCustomVisualizer"
+	IDS_PROJNAME "AnyxxDebugVisualizer"
 END
 
 #endif

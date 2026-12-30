@@ -12,7 +12,7 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
 	<ProjectGuid>{1A8E9AC2-2D45-4F07-978F-03A85898C816}</ProjectGuid>
-	<RootNamespace>AnyxxCustomVisualizer</RootNamespace>
+	<RootNamespace>AnyxxDebugVisualizer</RootNamespace>
 	<Keyword>AtlProj</Keyword>
 	<CharacterSet>Unicode</CharacterSet>
 	<NugetPackagesDirectory>$([System.IO.Path]::GetFullPath($(MSBuildThisFileDirectory)..\packages\))</NugetPackagesDirectory>
@@ -66,7 +66,7 @@
 	</ResourceCompile>
 	<Link>
 	  <RegisterOutput>false</RegisterOutput>
-	  <ModuleDefinitionFile>.\AnyxxCustomVisualizer.def</ModuleDefinitionFile>
+	  <ModuleDefinitionFile>.\AnyxxDebugVisualizer.def</ModuleDefinitionFile>
 	  <GenerateDebugInformation>true</GenerateDebugInformation>
 	  <SubSystem>Windows</SubSystem>
 	  <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
@@ -89,7 +89,7 @@
 	</ResourceCompile>
 	<Link>
 	  <RegisterOutput>false</RegisterOutput>
-	  <ModuleDefinitionFile>.\AnyxxCustomVisualizer.def</ModuleDefinitionFile>
+	  <ModuleDefinitionFile>.\AnyxxDebugVisualizer.def</ModuleDefinitionFile>
 	  <GenerateDebugInformation>true</GenerateDebugInformation>
 	  <SubSystem>Windows</SubSystem>
 	  <OptimizeReferences>true</OptimizeReferences>
@@ -105,8 +105,8 @@
 	<ClCompile Include="_EntryPoint.cpp" />
   </ItemGroup>
   <ItemGroup>
-	<None Include="AnyxxCustomVisualizer.def" />
-	<None Include="AnyxxCustomVisualizer.vsdconfigxml" />
+	<None Include="AnyxxDebugVisualizer.def" />
+	<None Include="AnyxxDebugVisualizer.vsdconfigxml" />
 	<None Include="packages.config" />
 	<None Include="packages.version.props" />
   </ItemGroup>
@@ -117,17 +117,17 @@
 	<ClInclude Include="Resource.h" />
 	<ClInclude Include="stdafx.h" />
 	<ClInclude Include="targetver.h" />
-	<ClInclude Include="$(IntDir)AnyxxCustomVisualizer.Contract.h" />
+	<ClInclude Include="$(IntDir)AnyxxDebugVisualizer.Contract.h" />
 	<ClInclude Include="_EntryPoint.h" />
   </ItemGroup>
   <ItemGroup>
-	<ResourceCompile Include="AnyxxCustomVisualizer.rc" />
+	<ResourceCompile Include="AnyxxDebugVisualizer.rc" />
   </ItemGroup>
   <ItemGroup>
-	<VsdConfigXmlFiles Include="AnyxxCustomVisualizer.vsdconfigxml" />
+	<VsdConfigXmlFiles Include="AnyxxDebugVisualizer.vsdconfigxml" />
   </ItemGroup>
   <ItemGroup>
-	<None Include="AnyxxCustomVisualizer.natvis" />
+	<None Include="AnyxxDebugVisualizer.natvis" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
