@@ -517,14 +517,20 @@ HRESULT STDMETHODCALLTYPE CAnyxxCustomVisualizerService::UseDefaultEvaluationBeh
   }
 
   auto* pChild = DkmChildVisualizedExpression::TryCast(pVisualizedExpression);
-  if (pChild != nullptr && !IsSyntheticChild(pVisualizedExpression)) {
+  if (pChild != nullptr) {
 	*pUseDefaultEvaluationBehavior = true;
-	if (ppDefaultEvaluationResult != nullptr) {
-	  return pChild->EvaluationResult()->QueryInterface(
-		  __uuidof(DkmEvaluationResult),
-		  reinterpret_cast<void**>(ppDefaultEvaluationResult));
+	if (ppDefaultEvaluationResult == nullptr) return S_OK;
+
+	if (IsSyntheticChild(pVisualizedExpression)) {
+	  CComPtr<DkmEvaluationResult> pCastedResult;
+	  HRESULT hr = EvaluateCastedObject(pVisualizedExpression, &pCastedResult);
+	  if (FAILED(hr)) return hr;
+	  return pCastedResult.CopyTo(ppDefaultEvaluationResult);
 	}
-	return S_OK;
+
+	return pChild->EvaluationResult()->QueryInterface(
+		__uuidof(DkmEvaluationResult),
+		reinterpret_cast<void**>(ppDefaultEvaluationResult));
   }
 
   CComPtr<DkmEvaluationResult> pCastedResult;
