@@ -20,6 +20,7 @@ The **Any++ Debug Visualizer** is a Visual Studio VSIX that displays `anyxx::any
 - Expand `proxy ptr` to inspect the payload pointer.
 - Expand `proxy unerased` to inspect the concrete object fields.
 - The debugger also retains the native raw view.
+<img alt="Any++ Debug Visualizer in VS watch window" src="https://raw.githubusercontent.com/bitfactory-software/anyxx/master/docs/Any%2B%2BDebugVisualizer.jpg" />
 
 ## Requirements
 
