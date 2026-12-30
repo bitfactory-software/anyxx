@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-namespace {
+namespace talk_23_1_val{
 
 namespace External_Polymorphism_Dynamic_Memory {
 
@@ -15,7 +15,7 @@ namespace _1 {
 
 using namespace anyxx;
 
-TRAIT(Shape, copyable, 
+TRAIT(Shape, typed_copyable, 
     (FN(double, area, (), const), 
     FN(void, inflate, (double), )))
 

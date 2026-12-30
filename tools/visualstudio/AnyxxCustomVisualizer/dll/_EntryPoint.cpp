@@ -10,6 +10,20 @@
 
 namespace {
 
+#ifdef _DEBUG
+void TraceVisualizerValue(const wchar_t* label, const wchar_t* value) {
+  CString message;
+  message.Format(L"AnyxxCustomVisualizer: %ls: %ls\r\n", label, value);
+  OutputDebugStringW(message);
+}
+
+void TraceVisualizerNumber(const wchar_t* label, unsigned long long value) {
+  CString message;
+  message.Format(L"AnyxxCustomVisualizer: %ls: 0x%016llx\r\n", label, value);
+  OutputDebugStringW(message);
+}
+#endif
+
 HRESULT EvaluateAsExpression(
 	_In_ Evaluation::DkmVisualizedExpression* pVisualizedExpression,
 	_In_z_ const wchar_t* expression,
@@ -133,6 +147,17 @@ bool UndecorateRttiTypeName(const std::string& rawName,
 	return false;
   }
   undecorated.resize(undecorated.size() - sentinelSuffix.size());
+
+  static const char* classPrefixes[] = {"class ", "struct ", "enum ", "union "};
+  for (const char* prefix : classPrefixes) {
+    const size_t prefixSize = strlen(prefix);
+    if (undecorated.size() >= prefixSize &&
+        undecorated.compare(0, prefixSize, prefix) == 0) {
+      undecorated.erase(0, prefixSize);
+      break;
+    }
+  }
+
   typeName.assign(undecorated.begin(), undecorated.end());
   return !typeName.empty();
 }
@@ -143,6 +168,16 @@ HRESULT EvaluateCastedObject(
   auto* pRoot = DkmRootVisualizedExpression::TryCast(pVisualizedExpression);
   if (pRoot == nullptr) return E_NOTIMPL;
 
+  CString rootFullName;
+  DkmString* pFullName = pRoot->FullName();
+  if (pFullName != nullptr && pFullName->Value() != nullptr) {
+	rootFullName = pFullName->Value();
+  }
+  if (rootFullName.IsEmpty()) return E_NOTIMPL;
+#ifdef _DEBUG
+  TraceVisualizerValue(L"rootFullName", rootFullName);
+#endif
+
   static const wchar_t* payloadExpressionTemplates[] = {
 	  L"(%s).proxy_.ptr_",
 	  L"(%s).proxy_.ptr",
@@ -150,65 +185,100 @@ HRESULT EvaluateCastedObject(
 	  L"(%s).proxy_",
   };
 
-  static const wchar_t* typeExpressionTemplates[] = {
-	  L"decltype(*(%s).v_table_)::deduced_type",
-	  L"decltype(*(%s).v_table_)::concrete_type",
-  };
+  DkmProcess* pProcess = pVisualizedExpression->RuntimeInstance()->Process();
+  CComPtr<DkmPointerValueHome> pValueHome;
+  pValueHome = DkmPointerValueHome::TryCast(pVisualizedExpression->ValueHome());
+  if (pValueHome == nullptr) return E_NOTIMPL;
 
-  for (const auto* typeExpressionTemplate : typeExpressionTemplates) {
-	CString typeExpression;
-	typeExpression.Format(typeExpressionTemplate, pRoot->FullName()->Value());
+  const UINT64 objectAddress = pValueHome->Address();
+#ifdef _DEBUG
+  TraceVisualizerNumber(L"objectAddress", objectAddress);
+#endif
 
-	for (const auto* payloadExpressionTemplate : payloadExpressionTemplates) {
-	  CString payloadExpression;
-	  payloadExpression.Format(payloadExpressionTemplate,
-					   pRoot->FullName()->Value());
+  const bool is64Bit =
+	  (pProcess->SystemInformation()->Flags() &
+	   DefaultPort::DkmSystemInformationFlags::Is64Bit) != 0;
+  const UINT64 pointerSize = is64Bit ? 8 : 4;
 
-	  CString expression;
-	  expression.Format(L"*reinterpret_cast<const %s*>(%s)",
-					typeExpression.GetString(),
-					payloadExpression.GetString());
-
-	  CComPtr<DkmEvaluationResult> pResult;
-	  HRESULT hr =
-		  EvaluateAsExpression(pVisualizedExpression, expression, &pResult);
-	  if (SUCCEEDED(hr) &&
-		  DkmSuccessEvaluationResult::TryCast(pResult) != nullptr) {
-		*ppResultObject = pResult.Detach();
-		return S_OK;
-	  }
-	}
-  }
-
-  CString typeInfoExpression;
-  typeInfoExpression.Format(
-	  L"(unsigned long long)((%s).v_table_->type_info_)",
-	  pRoot->FullName()->Value());
+  UINT64 vTableAddress = 0;
+  HRESULT hr = pProcess->ReadMemory(
+	  objectAddress, DkmReadMemoryFlags::None,
+	  &vTableAddress, pointerSize, nullptr);
+#ifdef _DEBUG
+  TraceVisualizerNumber(L"ReadVTableAddress HRESULT", hr);
+  TraceVisualizerNumber(L"vTableAddress", vTableAddress);
+#endif
+  if (FAILED(hr) || vTableAddress == 0) return E_NOTIMPL;
 
   UINT64 typeInfoAddress = 0;
-  HRESULT hr = EvaluateUnsignedExpression(pVisualizedExpression,
-						typeInfoExpression, &typeInfoAddress);
-  if (FAILED(hr) || typeInfoAddress == 0) return E_NOTIMPL;
+  constexpr UINT64 vTableScanSize = 1024;
+  for (UINT64 offset = 0; offset < vTableScanSize; offset += pointerSize) {
+	UINT64 candidateAddress = 0;
+	hr = pProcess->ReadMemory(
+		vTableAddress + offset, DkmReadMemoryFlags::None,
+		&candidateAddress, pointerSize, nullptr);
+	if (FAILED(hr) || candidateAddress == 0) continue;
+
+	std::string candidateName;
+	hr = ReadDecoratedTypeName(pVisualizedExpression,
+							candidateAddress, candidateName);
+	if (FAILED(hr) || candidateName.size() < 5) continue;
+	const char* candidateEncoding = candidateName.c_str();
+	if (candidateEncoding[0] != '.' || candidateEncoding[1] != '?' ||
+		candidateEncoding[2] != 'A' ||
+		(candidateEncoding[3] != 'V' && candidateEncoding[3] != 'U')) continue;
+
+	std::wstring candidateTypeName;
+	if (!UndecorateRttiTypeName(candidateName, candidateTypeName)) continue;
+
+	typeInfoAddress = candidateAddress;
+#ifdef _DEBUG
+	TraceVisualizerNumber(L"typeInfoAddress", typeInfoAddress);
+	TraceVisualizerValue(L"rawName", CStringW(candidateName.c_str()));
+	TraceVisualizerValue(L"typeName", candidateTypeName.c_str());
+#endif
+	break;
+  }
+
+  if (typeInfoAddress == 0) return E_NOTIMPL;
+
 
   std::string rawName;
   hr = ReadDecoratedTypeName(pVisualizedExpression, typeInfoAddress, rawName);
+#ifdef _DEBUG
+  TraceVisualizerNumber(L"ReadDecoratedTypeName HRESULT", hr);
+  TraceVisualizerValue(L"rawName", CStringW(rawName.c_str()));
+#endif
   if (FAILED(hr)) return hr;
 
   std::wstring typeName;
-  if (!UndecorateRttiTypeName(rawName, typeName)) return E_NOTIMPL;
+  const bool hasTypeName = UndecorateRttiTypeName(rawName, typeName);
+#ifdef _DEBUG
+  TraceVisualizerValue(L"typeName", typeName.c_str());
+#endif
+  if (!hasTypeName) return E_NOTIMPL;
 
   for (const auto* payloadExpressionTemplate : payloadExpressionTemplates) {
 	CString payloadExpression;
-	payloadExpression.Format(payloadExpressionTemplate, pRoot->FullName()->Value());
+	payloadExpression.Format(payloadExpressionTemplate, rootFullName.GetString());
 
 	CString expression;
 	expression.Format(L"*reinterpret_cast<const %ls*>(%s)", typeName.c_str(),
 				  payloadExpression.GetString());
 
-	CComPtr<DkmEvaluationResult> pResult;
-	hr = EvaluateAsExpression(pVisualizedExpression, expression, &pResult);
-	if (SUCCEEDED(hr) &&
-		DkmSuccessEvaluationResult::TryCast(pResult) != nullptr) {
+	#ifdef _DEBUG
+	  TraceVisualizerValue(L"castExpression", expression);
+	#endif
+	  CComPtr<DkmEvaluationResult> pResult;
+	  hr = EvaluateAsExpression(pVisualizedExpression, expression, &pResult);
+	#ifdef _DEBUG
+	  TraceVisualizerNumber(L"EvaluateAsExpression HRESULT", hr);
+	  TraceVisualizerNumber(
+		  L"successResult",
+		  DkmSuccessEvaluationResult::TryCast(pResult) != nullptr ? 1 : 0);
+	#endif
+	  if (SUCCEEDED(hr) &&
+		  DkmSuccessEvaluationResult::TryCast(pResult) != nullptr) {
 	  *ppResultObject = pResult.Detach();
 	  return S_OK;
 	}

@@ -9,6 +9,9 @@
 	<VSIXSourceItem Include="$(DllBinDir)x64\AnyxxCustomVisualizer.dll">
 	  <VSIXSubPath>x64</VSIXSubPath>
 	</VSIXSourceItem>
+	<VSIXSourceItem Include="$(DllBinDir)x64\AnyxxCustomVisualizer.pdb">
+	  <VSIXSubPath>x64</VSIXSubPath>
+	</VSIXSourceItem>
 	<VSIXSourceItem Include="$(DllSrcDir)AnyxxCustomVisualizer.natvis" />
   </ItemGroup>
 </Project>
