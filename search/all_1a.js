@@ -14,8 +14,6 @@ var searchData=
   ['using_20shared_20and_20weak_11',['Using shared and weak',['../talk_meeting_cpp26_sample_02_shared_weak.html',1,'talk_meeting_cpp26']]],
   ['using_20val_3a_12',['Using val:',['../talk_meeting_cpp26_sample_01_val.html',1,'talk_meeting_cpp26']]],
   ['using_5f_13',['using_',['../structanyxx_1_1using__.html',1,'anyxx']]],
-  ['using_5f_3c_20rep_20_3e_14',['using_&lt; Rep &gt;',['../structanyxx_1_1using__.html',1,'anyxx']]],
-  ['using_5f_3c_20v_20_3e_15',['using_&lt; V &gt;',['../structanyxx_1_1using__.html',1,'anyxx']]],
-  ['using_5fcref_16',['using_cref',['../structanyxx_1_1using__cref.html',1,'anyxx']]],
-  ['using_5fcref_3c_20rep_20_3e_17',['using_cref&lt; Rep &gt;',['../structanyxx_1_1using__cref.html',1,'anyxx']]]
+  ['using_5f_3c_20v_20_3e_14',['using_&lt; V &gt;',['../structanyxx_1_1using__.html',1,'anyxx']]],
+  ['using_5fcref_15',['using_cref',['../structanyxx_1_1using__cref.html',1,'anyxx']]]
 ];

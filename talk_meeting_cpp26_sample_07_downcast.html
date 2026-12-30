@@ -121,7 +121,67 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('talk_meeting_c
   <div class="headertitle"><div class="title">downcast </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p> <div class="tabbed"><ul>  <li><b class="tab-title">C++23</b> </p><iframe width="100%" height="350px" src="https://godbolt.org/e#g:!((g:!((g:!((h:codeEditor,i:(filename:'1',fontScale:14,id:1,lang:'c%2B%2B',source:'%23include%20%3Carray%3E%0A%23include%20%3Cbit_factory/anyxx.hpp%3E%0A%23include%20%3Ccatch2/catch_test_macros.hpp%3E%0A%23include%20%3Cformat%3E%0A%23include%20%3Cstring%3E%0A%23include%20%3Cvector%3E%0A%0Anamespace%20%7B%0A%0A//%20%5Bslide%5D%0Ausing%20namespace%20anyxx%3B%0A%0Astruct%20data%20%7B%7D%3B%0A%0ATRAIT(greeting,%20dynamic_castable,%0A%20%20%20%20(FN(std::string,%20greet,%20(),%20const))%0A)%0A%0ATRAIT_MAP(greeting,%20data)%20%7B%0A%20%20std::string%20greet(const%20data%26)%20%7B%20return%20%22Hello%22%3B%20%7D%3B%0A%7D%3B%0A%0ATEST_CASE(%22talk_23_7_downcast%22)%20%7B%0A%20%20auto%20d%20%3D%20data%7B%7D%3B%0A%20%20auto%20g1%20%3D%20any%3Cgreeting%3E%7Bd%7D%3B%0A%20%20auto%20a%20%3D%20any%3Cdynamic_castable%3E%7Bg1%7D%3B%0A%20%20if%20(auto%20g%20%3D%20downcast_to%3Cany%3Cgreeting%3E%3E(a))%20%7B%0A%20%20%20%20CHECK(g-%3Egreet()%20%3D%3D%20%22Hello%22)%3B%0A%20%20%7D%20else%20%7B%0A%20%20%20%20FAIL(%22downcast%20failed%22)%3B%0A%20%20%7D%0A%7D%0A//%20%5Bslide%5D%0A%0A%7D%20%20//%20namespace%0A'),l:'5',n:'0',o:'C%2B%2B%20source%20%231',t:'0')),k:50,l:'4',n:'0',o:'',s:0,t:'0'),(g:!((h:executor,i:(argsPanelShown:!f,compilationPanelShown:!f,compiler:clang_trunk,compilerOutShown:!f,execArgs:'',execStdin:'',fontScale:14,lang:'c%2B%2B',libs:!(),options:'-std%3Dc%2B%2B20',overrides:!(),runtimeTools:!(),source:1,stdinPanelShown:!f,wrap:!f),l:'5',n:'0',o:'Executor%20clang_trunk',t:'0')),k:50,l:'4',m:100,n:'0',o:'',s:0,t:'0')),l:'2',n:'0',o:'',t:'0')),hideEditorToolbars:!t,version:4"></iframe><p>  <li><b class="tab-title">C++26</b> </p><iframe width="100%" height="350px" src="https://godbolt.org/e#g:!((g:!((g:!((h:codeEditor,i:(filename:'1',fontScale:14,id:1,lang:'c%2B%2B',source:'%23define%20ANYXX_26%0A%23include%20%3Carray%3E%0A%23include%20%3Cbit_factory/anyxx.hpp%3E%0A%23include%20%3Cbit_factory/anyxx/anys/function.hpp%3E%0A%23include%20%3Ccatch2/catch_test_macros.hpp%3E%0A%23include%20%3Cformat%3E%0A%23include%20%3Cstring%3E%0A%23include%20%3Cvector%3E%0A%0A%0Anamespace%20%7B%0A//%20%5Bslide%5D%0Ausing%20namespace%20anyxx%3B%0A%0Astruct%20data%20%7B%7D%3B%0A%0Atemplate%20%3Ctypename%20Self%3E%0Astruct%20greeting%20:%20dynamic_castable%3CSelf%3E%20%7B%0A%20%20std::string%20greet()%20const%3B%0A%7D%3B%0A%0Atemplate%20%3C%3E%0Astruct%20greeting%3Cdata%3E%20%7B%0A%20%20static%20std::string%20greet(const%20data%26)%20%7B%20return%20%22Hello%22%3B%20%7D%3B%0A%7D%3B%0A%0ATEST_CASE(%22talk_23_7_downcast%22)%20%7B%0A%20%20auto%20d%20%3D%20data%7B%7D%3B%0A%20%20auto%20g1%20%3D%20any%3Cgreeting%3E%7Bd%7D%3B%0A%20%20auto%20a%20%3D%20any%3Cdynamic_castable%3E%7Bg1%7D%3B%0A%20%20if%20(auto%20g%20%3D%20downcast_to%3Cany%3Cgreeting%3E%3E(a))%20%7B%0A%20%20%20%20CHECK(g-%3Egreet()%20%3D%3D%20%22Hello%22)%3B%0A%20%20%7D%20else%20%7B%0A%20%20%20%20FAIL(%22downcast%20failed%22)%3B%0A%20%20%7D%0A%7D%0A//%20%5Bslide%5D%0A%7D%20%20//%20namespace%0A'),l:'5',n:'0',o:'C%2B%2B%20source%20%231',t:'0')),k:50,l:'4',n:'0',o:'',s:0,t:'0'),(g:!((h:executor,i:(argsPanelShown:!f,compilationPanelShown:!f,compiler:clang_trunk,compilerOutShown:!f,execArgs:'',execStdin:'',fontScale:14,lang:'c%2B%2B',libs:!(),options:'-std%3Dc%2B%2B20',overrides:!(),runtimeTools:!(),source:1,stdinPanelShown:!f,wrap:!f),l:'5',n:'0',o:'Executor%20clang_trunk',t:'0')),k:50,l:'4',m:100,n:'0',o:'',s:0,t:'0')),l:'2',n:'0',o:'',t:'0')),hideEditorToolbars:!t,version:4"></iframe><p>  </li>  </ul></div> </p>
+<div class="textblock"><p> <div class="tabbed"><ul>  <li><b class="tab-title">C++23</b> </p><div class="fragment" style="position: relative"><div class="line"><span class="keyword">using namespace </span>anyxx;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">struct </span>data {};</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__trait__macros.html#gaf5624cf0eece4d4b6d59dd56e3f19529">TRAIT</a>(greeting, dynamic_castable,</div>
+<div class="line">    (<a class="code hl_define" href="group__fn__macros.html#ga9ad7f2ddb5429c1461365f875141e5af">FN</a>(std::string, greet, (), <span class="keyword">const</span>))</div>
+<div class="line">)</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_define" href="group__trait__map__macros.html#ga4cdcb74f956bbd2e93898cdaec0642a4">TRAIT_MAP</a>(greeting, data) {</div>
+<div class="line">  std::string greet(<span class="keyword">const</span> data&amp;) { <span class="keywordflow">return</span> <span class="stringliteral">&quot;Hello&quot;</span>; };</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line">TEST_CASE(<span class="stringliteral">&quot;talk_23_7_downcast&quot;</span>) {</div>
+<div class="line">  <span class="keyword">auto</span> d = data{};</div>
+<div class="line">  <span class="keyword">auto</span> g1 = any&lt;greeting&gt;{d};</div>
+<div class="line">  <span class="keyword">auto</span> a = any&lt;dynamic_castable&gt;{g1};</div>
+<div class="line">  <span class="keywordflow">if</span> (<span class="keyword">auto</span> g = <a class="code hl_function" href="group__casts.html#gaaa84d41ecbddabea5e87a73438b29eef">downcast_to</a>&lt;any&lt;greeting&gt;&gt;(a)) {</div>
+<div class="line">    CHECK(g-&gt;greet() == <span class="stringliteral">&quot;Hello&quot;</span>);</div>
+<div class="line">  } <span class="keywordflow">else</span> {</div>
+<div class="line">    FAIL(<span class="stringliteral">&quot;downcast failed&quot;</span>);</div>
+<div class="line">  }</div>
+<div class="line">}</div>
+<a href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siY29tcGlsZXJzIjpbXSwiZXhlY3V0b3JzIjpbeyJjb21waWxlciI6eyJpZCI6ImdzbmFwc2hvdCIsImxpYnMiOlt7Im5hbWUiOiJhbnl4eCIsInZlciI6IjA4MSJ9LHsibmFtZSI6ImNhdGNoMiIsInZlciI6IjMwMC1wcmV2aWV3MiJ9XSwib3B0aW9ucyI6Ii1sQ2F0Y2gyTWFpbiAtc3RkPWMrKzIzIn0sImNvbXBpbGVyT3V0cHV0VmlzaWJsZSI6dHJ1ZSwiY29tcGlsZXJWaXNpYmxlIjp0cnVlfV0sImlkIjoxLCJsYW5ndWFnZSI6ImMrKyIsInNvdXJjZSI6IiNpbmNsdWRlIDxhcnJheT5cbiNpbmNsdWRlIDxiaXRfZmFjdG9yeS9hbnl4eC5ocHA-XG4jaW5jbHVkZSA8Y2F0Y2gyL2NhdGNoX3Rlc3RfbWFjcm9zLmhwcD5cbiNpbmNsdWRlIDxmb3JtYXQ-XG4jaW5jbHVkZSA8c3RyaW5nPlxuI2luY2x1ZGUgPHZlY3Rvcj5cblxubmFtZXNwYWNlIHtcblxuLy8gW3NsaWRlXVxudXNpbmcgbmFtZXNwYWNlIGFueXh4O1xuXG5zdHJ1Y3QgZGF0YSB7fTtcblxuVFJBSVQoZ3JlZXRpbmcsIGR5bmFtaWNfY2FzdGFibGUsXG4gICAgKEZOKHN0ZDo6c3RyaW5nLCBncmVldCwgKCksIGNvbnN0KSlcbilcblxuVFJBSVRfTUFQKGdyZWV0aW5nLCBkYXRhKSB7XG4gIHN0ZDo6c3RyaW5nIGdyZWV0KGNvbnN0IGRhdGEmKSB7IHJldHVybiBcIkhlbGxvXCI7IH07XG59O1xuXG5URVNUX0NBU0UoXCJ0YWxrXzIzXzdfZG93bmNhc3RcIikge1xuICBhdXRvIGQgPSBkYXRhe307XG4gIGF1dG8gZzEgPSBhbnk8Z3JlZXRpbmc-e2R9O1xuICBhdXRvIGEgPSBhbnk8ZHluYW1pY19jYXN0YWJsZT57ZzF9O1xuICBpZiAoYXV0byBnID0gZG93bmNhc3RfdG88YW55PGdyZWV0aW5nPj4oYSkpIHtcbiAgICBDSEVDSyhnLT5ncmVldCgpID09IFwiSGVsbG9cIik7XG4gIH0gZWxzZSB7XG4gICAgRkFJTChcImRvd25jYXN0IGZhaWxlZFwiKTtcbiAgfVxufVxuLy8gW3NsaWRlXVxuXG59ICAvLyBuYW1lc3BhY2VcbiJ9XX0."
+                  style="position: absolute; top: 0; right: 35px;
+                  display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+            </svg>
+            <span>Run on Compiler Explorer</span>
+          </a></div><!-- fragment --><p>  <li><b class="tab-title">C++26</b> </p><div class="fragment" style="position: relative"><div class="line"><span class="keyword">using namespace </span>anyxx;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">struct </span>data {};</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Self&gt;</div>
+<div class="line"><span class="keyword">struct </span>greeting : dynamic_castable&lt;Self&gt; {</div>
+<div class="line">  std::string greet() <span class="keyword">const</span>;</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">template</span> &lt;&gt;</div>
+<div class="line"><span class="keyword">struct </span>greeting&lt;data&gt; {</div>
+<div class="line">  <span class="keyword">static</span> std::string greet(<span class="keyword">const</span> data&amp;) { <span class="keywordflow">return</span> <span class="stringliteral">&quot;Hello&quot;</span>; };</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line">TEST_CASE(<span class="stringliteral">&quot;talk_23_7_downcast&quot;</span>) {</div>
+<div class="line">  <span class="keyword">auto</span> d = data{};</div>
+<div class="line">  <span class="keyword">auto</span> g1 = any&lt;greeting&gt;{d};</div>
+<div class="line">  <span class="keyword">auto</span> a = any&lt;dynamic_castable&gt;{g1};</div>
+<div class="line">  <span class="keywordflow">if</span> (<span class="keyword">auto</span> g = <a class="code hl_function" href="group__casts.html#gaaa84d41ecbddabea5e87a73438b29eef">downcast_to</a>&lt;any&lt;greeting&gt;&gt;(a)) {</div>
+<div class="line">    CHECK(g-&gt;greet() == <span class="stringliteral">&quot;Hello&quot;</span>);</div>
+<div class="line">  } <span class="keywordflow">else</span> {</div>
+<div class="line">    FAIL(<span class="stringliteral">&quot;downcast failed&quot;</span>);</div>
+<div class="line">  }</div>
+<div class="line">}</div>
+<a href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siY29tcGlsZXJzIjpbXSwiZXhlY3V0b3JzIjpbeyJjb21waWxlciI6eyJpZCI6ImdzbmFwc2hvdCIsImxpYnMiOlt7Im5hbWUiOiJhbnl4eCIsInZlciI6IjA4MSJ9LHsibmFtZSI6ImNhdGNoMiIsInZlciI6IjMwMC1wcmV2aWV3MiJ9XSwib3B0aW9ucyI6Ii1sQ2F0Y2gyTWFpbiAtc3RkPWMrKzI2IC1mcmVmbGVjdGlvbiJ9LCJjb21waWxlck91dHB1dFZpc2libGUiOnRydWUsImNvbXBpbGVyVmlzaWJsZSI6dHJ1ZX1dLCJpZCI6MSwibGFuZ3VhZ2UiOiJjKysiLCJzb3VyY2UiOiIjZGVmaW5lIEFOWVhYXzI2XG4jaW5jbHVkZSA8YXJyYXk-XG4jaW5jbHVkZSA8Yml0X2ZhY3RvcnkvYW55eHguaHBwPlxuI2luY2x1ZGUgPGJpdF9mYWN0b3J5L2FueXh4L2FueXMvZnVuY3Rpb24uaHBwPlxuI2luY2x1ZGUgPGNhdGNoMi9jYXRjaF90ZXN0X21hY3Jvcy5ocHA-XG4jaW5jbHVkZSA8Zm9ybWF0PlxuI2luY2x1ZGUgPHN0cmluZz5cbiNpbmNsdWRlIDx2ZWN0b3I-XG5cblxubmFtZXNwYWNlIHtcbi8vIFtzbGlkZV1cbnVzaW5nIG5hbWVzcGFjZSBhbnl4eDtcblxuc3RydWN0IGRhdGEge307XG5cbnRlbXBsYXRlIDx0eXBlbmFtZSBTZWxmPlxuc3RydWN0IGdyZWV0aW5nIDogZHluYW1pY19jYXN0YWJsZTxTZWxmPiB7XG4gIHN0ZDo6c3RyaW5nIGdyZWV0KCkgY29uc3Q7XG59O1xuXG50ZW1wbGF0ZSA8Plxuc3RydWN0IGdyZWV0aW5nPGRhdGE-IHtcbiAgc3RhdGljIHN0ZDo6c3RyaW5nIGdyZWV0KGNvbnN0IGRhdGEmKSB7IHJldHVybiBcIkhlbGxvXCI7IH07XG59O1xuXG5URVNUX0NBU0UoXCJ0YWxrXzIzXzdfZG93bmNhc3RcIikge1xuICBhdXRvIGQgPSBkYXRhe307XG4gIGF1dG8gZzEgPSBhbnk8Z3JlZXRpbmc-e2R9O1xuICBhdXRvIGEgPSBhbnk8ZHluYW1pY19jYXN0YWJsZT57ZzF9O1xuICBpZiAoYXV0byBnID0gZG93bmNhc3RfdG88YW55PGdyZWV0aW5nPj4oYSkpIHtcbiAgICBDSEVDSyhnLT5ncmVldCgpID09IFwiSGVsbG9cIik7XG4gIH0gZWxzZSB7XG4gICAgRkFJTChcImRvd25jYXN0IGZhaWxlZFwiKTtcbiAgfVxufVxuLy8gW3NsaWRlXVxufSAgLy8gbmFtZXNwYWNlXG4ifV19"
+                  style="position: absolute; top: 0; right: 35px;
+                  display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+            </svg>
+            <span>Run on Compiler Explorer</span>
+          </a></div><!-- fragment --><p>  </li>  </ul></div> </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

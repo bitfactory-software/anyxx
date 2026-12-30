@@ -134,18 +134,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('unique_8hpp_so
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">namespace </span>anyxx {</div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
 <div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structanyxx_1_1unique.html">   23</a></span><span class="keyword">struct </span>unique {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structanyxx_1_1unique.html">   23</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structanyxx_1_1unique.html">unique</a> {</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  mutable_void ptr = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="keyword">explicit</span> unique(mutable_void p = <span class="keyword">nullptr</span>) : ptr(p) {}</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  unique(unique <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  unique&amp; operator=(unique <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  unique(unique&amp;&amp; other) <span class="keyword">noexcept</span> { std::swap(ptr, other.ptr); }</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  unique&amp; operator=(unique&amp;&amp; other) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="keyword">explicit</span> <a class="code hl_struct" href="structanyxx_1_1unique.html">unique</a>(mutable_void p = <span class="keyword">nullptr</span>) : ptr(p) {}</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  <a class="code hl_struct" href="structanyxx_1_1unique.html">unique</a>(<a class="code hl_struct" href="structanyxx_1_1unique.html">unique</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <a class="code hl_struct" href="structanyxx_1_1unique.html">unique</a>&amp; operator=(<a class="code hl_struct" href="structanyxx_1_1unique.html">unique</a> <span class="keyword">const</span>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <a class="code hl_struct" href="structanyxx_1_1unique.html">unique</a>(<a class="code hl_struct" href="structanyxx_1_1unique.html">unique</a>&amp;&amp; other) <span class="keyword">noexcept</span> { std::swap(ptr, other.ptr); }</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <a class="code hl_struct" href="structanyxx_1_1unique.html">unique</a>&amp; operator=(<a class="code hl_struct" href="structanyxx_1_1unique.html">unique</a>&amp;&amp; other) <span class="keyword">noexcept</span> {</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    assert(!ptr);</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    std::swap(ptr, other.ptr);</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  };</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  ~unique() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>  <a class="code hl_struct" href="structanyxx_1_1unique.html">~unique</a>() = <span class="keywordflow">default</span>;</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <span class="keyword">explicit</span> <span class="keyword">operator</span> bool()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">bool</span><span class="keyword">&gt;</span>(ptr); }</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>};</div>
 </div>

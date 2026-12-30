@@ -132,8 +132,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('observeable_8h
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
 <div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structanyxx_1_1observeable__v__table.html">   19</a></span><span class="keyword">struct </span><a class="code hl_function" href="structanyxx_1_1observeable__v__table.html#ab1899ac8cc10e1de7baea45948fb39be">observeable_v_table</a> {</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <span class="keyword">using </span>v_table_t = <a class="code hl_function" href="structanyxx_1_1observeable__v__table.html#ab1899ac8cc10e1de7baea45948fb39be">observeable_v_table</a>;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structanyxx_1_1observeable__v__table.html">   19</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structanyxx_1_1observeable__v__table.html">observeable_v_table</a> {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <span class="keyword">using </span><a class="code hl_struct" href="structanyxx_1_1observeable__v__table.html">v_table_t</a> = <a class="code hl_struct" href="structanyxx_1_1observeable__v__table.html">observeable_v_table</a>;</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="keyword">struct </span>deduced_type {};</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('observeable_8h
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <span class="keyword">using </span>trait_map = observeable_map&lt;T&gt;;</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="keyword">using </span>v_table_t = observeable_v_table;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <span class="keyword">using </span><a class="code hl_struct" href="structanyxx_1_1observeable__v__table.html">v_table_t</a> = observeable_v_table;</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="keyword">using </span>val_is_nullable = <span class="keyword">typename</span> v_table_t::val_is_nullable;</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> std::size_t val_proxy_size = v_table_t::val_proxy_size;</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>};</div>

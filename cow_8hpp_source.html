@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cow_8hpp_sourc
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span>anyxx {</div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
 <div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structanyxx_1_1cow.html">   23</a></span><span class="keyword">struct </span>cow {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structanyxx_1_1cow.html">   23</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structanyxx_1_1cow.html">cow</a> {</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <span class="keyword">struct </span>holder_base {</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    std::atomic&lt;std::size_t&gt; count_{1};</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  };</div>
@@ -166,24 +166,24 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cow_8hpp_sourc
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">return</span> &amp;<span class="keyword">static_cast&lt;</span>cow::holder&lt;&gt;*<span class="keyword">&gt;</span>(holder)-&gt;value_;</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  }</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  [[nodiscard]] <span class="keywordtype">void</span>* data_ptr()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> data_ptr_from_holder(holder_); }</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  [[nodiscard]] <span class="keyword">auto</span> unique() <span class="keyword">const</span> <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">bool</span> {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  [[nodiscard]] <span class="keyword">auto</span> <a class="code hl_struct" href="structanyxx_1_1unique.html">unique</a>() <span class="keyword">const</span> <span class="keyword">noexcept</span> -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    assert(holder_ &amp;&amp; <span class="stringliteral">&quot;FATAL (sparent) : using a moved copy_on_write object&quot;</span>);</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">return</span> holder_-&gt;count_.load(std::memory_order_acquire) == 1;</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  }</div>
 <div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  cow(holder_base* h = <span class="keyword">nullptr</span>) : holder_(h) {}</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>  <a class="code hl_struct" href="structanyxx_1_1cow.html">cow</a>(holder_base* h = <span class="keyword">nullptr</span>) : holder_(h) {}</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span>... Args&gt;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  cow(std::in_place_type_t&lt;T&gt;, Args&amp;&amp;... args)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>  <a class="code hl_struct" href="structanyxx_1_1cow.html">cow</a>(std::in_place_type_t&lt;T&gt;, Args&amp;&amp;... args)</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>      : holder_(<span class="keyword">new</span> holder&lt;T&gt;(std::forward&lt;Args&gt;(args)...)) {}</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  cow(cow <span class="keyword">const</span>&amp;) : holder_(<span class="keyword">nullptr</span>) {}</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  cow&amp; operator=(cow <span class="keyword">const</span>&amp;) { <span class="keywordflow">return</span> *<span class="keyword">this</span>; }</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  cow&amp; operator=(cow&amp;&amp;) { <span class="keywordflow">return</span> *<span class="keyword">this</span>; }</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  <span class="keywordtype">void</span> emplace(cow&amp;&amp; other) {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>  <a class="code hl_struct" href="structanyxx_1_1cow.html">cow</a>(<a class="code hl_struct" href="structanyxx_1_1cow.html">cow</a> <span class="keyword">const</span>&amp;) : holder_(<span class="keyword">nullptr</span>) {}</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <a class="code hl_struct" href="structanyxx_1_1cow.html">cow</a>&amp; operator=(<a class="code hl_struct" href="structanyxx_1_1cow.html">cow</a> <span class="keyword">const</span>&amp;) { <span class="keywordflow">return</span> *<span class="keyword">this</span>; }</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>  <a class="code hl_struct" href="structanyxx_1_1cow.html">cow</a>&amp; operator=(<a class="code hl_struct" href="structanyxx_1_1cow.html">cow</a>&amp;&amp;) { <span class="keywordflow">return</span> *<span class="keyword">this</span>; }</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  <span class="keywordtype">void</span> emplace(<a class="code hl_struct" href="structanyxx_1_1cow.html">cow</a>&amp;&amp; other) {</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    assert(holder_ == <span class="keyword">nullptr</span>);</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    holder_ = other.holder_;</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    other.holder_ = <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>  }</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  ~cow() {}</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  <a class="code hl_struct" href="structanyxx_1_1cow.html">~cow</a>() {}</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>};</div>
 </div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
@@ -294,6 +294,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('cow_8hpp_sourc
 <div class="ttc" id="aconceptanyxx_1_1is__proxy_html"><div class="ttname"><a href="conceptanyxx_1_1is__proxy.html">anyxx::is_proxy</a></div><div class="ttdoc">Requirements for a proxy type.</div><div class="ttdef"><b>Definition</b> proxy_concept.hpp:15</div></div>
 <div class="ttc" id="agroup__casts_html_ga0ad81aaf23ab3d32a02a12cec57c0946"><div class="ttname"><a href="group__casts.html#ga0ad81aaf23ab3d32a02a12cec57c0946">anyxx::move_to</a></div><div class="ttdeci">ToAny move_to(FromAny &amp;&amp;from)</div><div class="ttdoc">Move ownership to another any_. Uses runtime information to crosscast, if necessary.</div><div class="ttdef"><b>Definition</b> move_to.hpp:14</div></div>
 <div class="ttc" id="astructanyxx_1_1cow_html"><div class="ttname"><a href="structanyxx_1_1cow.html">anyxx::cow</a></div><div class="ttdoc">Proxy to manage the captured object as value via copy-on-write.</div><div class="ttdef"><b>Definition</b> cow.hpp:23</div></div>
+<div class="ttc" id="astructanyxx_1_1unique_html"><div class="ttname"><a href="structanyxx_1_1unique.html">anyxx::unique</a></div><div class="ttdef"><b>Definition</b> unique.hpp:23</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

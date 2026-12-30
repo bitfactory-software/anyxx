@@ -130,11 +130,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('using__cref_8h
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Value&gt;</div>
 <div class="foldopen" id="foldopen00017" data-start="{" data-end="};">
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="structanyxx_1_1using__cref.html">   17</a></span><span class="keyword">struct </span>using_cref {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>  using_cref() = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="structanyxx_1_1using__cref.html">   17</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structanyxx_1_1using__cref.html">using_cref</a> {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>  <a class="code hl_struct" href="structanyxx_1_1using__cref.html">using_cref</a>() = <span class="keyword">delete</span>;</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> V&gt;</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">requires</span>(!std::same_as&lt;std::decay_t&lt;V&gt;, using_cref&gt;)</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  using_cref(V <span class="keyword">const</span>&amp; v) : value_(v) {}</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">requires</span>(!std::same_as&lt;std::decay_t&lt;V&gt;, <a class="code hl_struct" href="structanyxx_1_1using__cref.html">using_cref</a>&gt;)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <a class="code hl_struct" href="structanyxx_1_1using__cref.html">using_cref</a>(V <span class="keyword">const</span>&amp; v) : value_(v) {}</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  Value <span class="keyword">const</span>&amp; value_;</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="keyword">operator</span> Value <span class="keyword">const</span>&amp;() <span class="keyword">const</span> { <span class="keywordflow">return</span> value_; }</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>};</div>
