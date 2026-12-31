@@ -282,6 +282,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_2b_trait_mono
 <div class="line">  <span class="keyword">using namespace </span>std::string_literals;</div>
 <div class="line">  <span class="keyword">using namespace </span>anyxx;</div>
 <div class="line"> </div>
+<div class="line">  any&lt;monoid&gt; l{1};</div>
+<div class="line">  any&lt;monoid&gt; r{2};</div>
+<div class="line">  CHECK(!(l == r));</div>
+<div class="line"> </div>
 <div class="line">  test_monoid&lt;any_monoid&lt;anyxx::val&lt;&gt;&gt;&gt;(<span class="stringliteral">&quot;1&quot;</span>s, make_a_range(<span class="keyword">false</span>));</div>
 <div class="line">}</div>
 <div class="ttc" id="aanyxx_8hpp_html"><div class="ttname"><a href="anyxx_8hpp.html">anyxx.hpp</a></div><div class="ttdoc">C++ header only library for external polymorphism.</div></div>
