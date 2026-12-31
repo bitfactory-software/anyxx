@@ -158,5 +158,9 @@ TEST_CASE("example 2b monoid d") {
   using namespace std::string_literals;
   using namespace anyxx;
 
+  any<monoid> l{1};
+  any<monoid> r{2};
+  CHECK(!(l == r));
+
   test_monoid<any_monoid<anyxx::val<>>>("1"s, make_a_range(false));
 }

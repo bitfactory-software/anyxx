@@ -74,20 +74,24 @@ template <typename It>
 concept has_iterator_category = requires { typename It::iterator_category; };
 template <typename ValueType, typename Reference = ValueType&>
 using any_input_iterator = any<input_iterator, ValueType, Reference>;
-template <template <typename...> typename It, typename Proxy, typename... Args>
+template <template <typename...> typename It, typename Proxy,
+          typename ValueType, typename Reference>
 concept is_compareable_iterator =
-    (has_iterator_category<any_<Proxy, It, Args...>> &&
-     is_any_derived_from<any<It, Args...>, any<input_iterator, Args...>>);
-template <template <typename...> typename It, typename Proxy, typename... Args>
-  requires is_compareable_iterator<It, Proxy, Args...>
-bool operator==(any_<Proxy, It, Args...> const& lhs,
-                any_<Proxy, It, Args...> const& rhs) {
+    (has_iterator_category<any_<Proxy, It, ValueType, Reference>> &&
+     is_any_derived_from<any<It, ValueType, Reference>,
+                         any<input_iterator, ValueType, Reference>>);
+template <template <typename...> typename It, typename Proxy,
+          typename ValueType, typename Reference>
+  requires is_compareable_iterator<It, Proxy, ValueType, Reference>
+bool operator==(any_<Proxy, It, ValueType, Reference> const& lhs,
+                any_<Proxy, It, ValueType, Reference> const& rhs) {
   return lhs.equal(rhs);
 }
-template <template <typename...> typename It, typename Proxy, typename... Args>
-  requires is_compareable_iterator<It, Proxy, Args...>
-bool operator!=(any_<Proxy, It, Args...> const& lhs,
-                any_<Proxy, It, Args...> const& rhs) {
+template <template <typename...> typename It, typename Proxy,
+          typename ValueType, typename Reference>
+  requires is_compareable_iterator<It, Proxy, ValueType, Reference>
+bool operator!=(any_<Proxy, It, ValueType, Reference> const& lhs,
+                any_<Proxy, It, ValueType, Reference> const& rhs) {
   return !(rhs == lhs);
 }
 
@@ -157,8 +161,8 @@ using any_contiguous_iterator = any<contiguous_iterator, ValueType, Reference>;
 
 template <typename Value, typename Ref>
 auto operator-(any_contiguous_iterator<Value, Ref> const& lhs,
-    any_contiguous_iterator<Value, Ref> const& rhs) {
-    return lhs.difference_to(rhs);
+               any_contiguous_iterator<Value, Ref> const& rhs) {
+  return lhs.difference_to(rhs);
 }
 template <typename Value, typename Ref>
 auto operator+(std::ptrdiff_t n,

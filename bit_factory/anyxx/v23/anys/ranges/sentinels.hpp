@@ -33,39 +33,49 @@ TRAIT_TEMPLATE_EX(
     , , , (using default_proxy_t = optional_val<iterator_val_proxy_size>;))
 
 template <template <typename...> typename SentinelTrait,
-          template <typename...> typename IteratorTrait, typename... Args>
+          template <typename...> typename IteratorTrait, typename ValueType,
+          typename Reference>
 concept is_sentinel_trait_for =
-    is_any_derived_from<any<SentinelTrait, Args...>, any<sentinel, Args...>> &&
-    requires(any<SentinelTrait, Args...> const& s,
-             any<IteratorTrait, Args...> const& it) {
+    is_any_derived_from<any<SentinelTrait, ValueType, Reference>,
+                        any<sentinel, ValueType, Reference>> &&
+    requires(any<SentinelTrait, ValueType, Reference> const& s,
+             any<IteratorTrait, ValueType, Reference> const& it) {
       { s.equal_to_iterator(it) } -> std::convertible_to<bool>;
     };
 template <template <typename...> typename SentinelTrait,
-          template <typename...> typename IteratorTrait, typename... Args>
-  requires(is_sentinel_trait_for<SentinelTrait, IteratorTrait, Args...>)
-bool operator==(any<IteratorTrait, Args...> const& it,
-                any<SentinelTrait, Args...> const& s) {
+          template <typename...> typename IteratorTrait, typename ValueType,
+          typename Reference>
+  requires(
+      is_sentinel_trait_for<SentinelTrait, IteratorTrait, ValueType, Reference>)
+bool operator==(any<IteratorTrait, ValueType, Reference> const& it,
+                any<SentinelTrait, ValueType, Reference> const& s) {
   return s.equal_to_iterator(it);
 }
 template <template <typename...> typename SentinelTrait,
-          template <typename...> typename IteratorTrait, typename... Args>
-  requires(is_sentinel_trait_for<SentinelTrait, IteratorTrait, Args...>)
-bool operator!=(any<IteratorTrait, Args...> const& it,
-                any<SentinelTrait, Args...> const& s) {
+          template <typename...> typename IteratorTrait, typename ValueType,
+          typename Reference>
+  requires(
+      is_sentinel_trait_for<SentinelTrait, IteratorTrait, ValueType, Reference>)
+bool operator!=(any<IteratorTrait, ValueType, Reference> const& it,
+                any<SentinelTrait, ValueType, Reference> const& s) {
   return !s.equal_to_iterator(it);
 }
 template <template <typename...> typename SentinelTrait,
-          template <typename...> typename IteratorTrait, typename... Args>
-  requires(is_sentinel_trait_for<SentinelTrait, IteratorTrait, Args...>)
-bool operator==(any<SentinelTrait, Args...> const& s,
-                any<IteratorTrait, Args...> const& it) {
+          template <typename...> typename IteratorTrait, typename ValueType,
+          typename Reference>
+  requires(
+      is_sentinel_trait_for<SentinelTrait, IteratorTrait, ValueType, Reference>)
+bool operator==(any<SentinelTrait, ValueType, Reference> const& s,
+                any<IteratorTrait, ValueType, Reference> const& it) {
   return s.equal_to_iterator(it);
 }
 template <template <typename...> typename SentinelTrait,
-          template <typename...> typename IteratorTrait, typename... Args>
-  requires(is_sentinel_trait_for<SentinelTrait, IteratorTrait, Args...>)
-bool operator!=(any<SentinelTrait, Args...> const& s,
-                any<IteratorTrait, Args...> const& it) {
+          template <typename...> typename IteratorTrait, typename ValueType,
+          typename Reference>
+  requires(
+      is_sentinel_trait_for<SentinelTrait, IteratorTrait, ValueType, Reference>)
+bool operator!=(any<SentinelTrait, ValueType, Reference> const& s,
+                any<IteratorTrait, ValueType, Reference> const& it) {
   return !s.equal_to_iterator(it);
 }
 
